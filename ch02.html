@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>3&nbsp; Chapter 2 — Problem, User, and Use Case – Building Language</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch03.html" rel="next">
+<link href="./ch01.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-5ccb035bea26c1e21f80f44cf7c27909.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch01.html">Part I — Building Orientation</a></li><li class="breadcrumb-item"><a href="./ch02.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Chapter 2 — Problem, User, and Use Case</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Building Language</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Building Orientation</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Chapter 1 — Idea, Intent, and Buildable Object</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch02.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Chapter 2 — Problem, User, and Use Case</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Chapter 3 — Requirement, Constraint, and Success Criteria</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Specification Language</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Chapter 4 — From Vague Idea to Clear Spec</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Chapter 5 — Scope, Version, and Non-Goals</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chapter 6 — Acceptance Criteria and Definition of Done</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Design Language</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 7 — Components, Interfaces, and Responsibilities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 8 — Workflow, State, and Data Flow</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 9 — Architecture, Trade-Off, and Design Rationale</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Execution and Verification Language</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 10 — Task Decomposition and Build Plan</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 11 — Implementation, Integration, and Dependency</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 12 — Testing, Debugging, and Verification</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Delivery and Use Language</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Chapter 13 — Artifact, Release, and Delivery</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Chapter 14 — Usability, Documentation, and Handoff</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Chapter 15 — Operation, Observability, and Reliability</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI — Evolutionary Building System</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 16 — Feedback, Refactor, and Improvement</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Chapter 17 — Roadmap, Scaling, and Project Evolution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Chapter 18 — The Building Loop</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Conclusion</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix A — Core Vocabulary of Building Language</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix B — Diagnostic Question Bank</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix C — Sentence Pattern Library</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix D — The Building Loop Template</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#opening-thesis" id="toc-opening-thesis" class="nav-link active" data-scroll-target="#opening-thesis"><span class="header-section-number">3.1</span> Opening Thesis</a></li>
+  <li><a href="#core-problem" id="toc-core-problem" class="nav-link" data-scroll-target="#core-problem"><span class="header-section-number">3.2</span> Core Problem</a></li>
+  <li><a href="#conceptual-framework" id="toc-conceptual-framework" class="nav-link" data-scroll-target="#conceptual-framework"><span class="header-section-number">3.3</span> Conceptual Framework</a>
+  <ul class="collapse">
+  <li><a href="#user" id="toc-user" class="nav-link" data-scroll-target="#user"><span class="header-section-number">3.3.1</span> User</a></li>
+  <li><a href="#builder-vs.-user" id="toc-builder-vs.-user" class="nav-link" data-scroll-target="#builder-vs.-user"><span class="header-section-number">3.3.2</span> Builder vs.&nbsp;User</a></li>
+  <li><a href="#situation" id="toc-situation" class="nav-link" data-scroll-target="#situation"><span class="header-section-number">3.3.3</span> Situation</a></li>
+  <li><a href="#problem" id="toc-problem" class="nav-link" data-scroll-target="#problem"><span class="header-section-number">3.3.4</span> Problem</a></li>
+  <li><a href="#need-vs.-desire" id="toc-need-vs.-desire" class="nav-link" data-scroll-target="#need-vs.-desire"><span class="header-section-number">3.3.5</span> Need vs.&nbsp;Desire</a></li>
+  <li><a href="#use-case" id="toc-use-case" class="nav-link" data-scroll-target="#use-case"><span class="header-section-number">3.3.6</span> Use Case</a></li>
+  <li><a href="#scenario-vs.-general-statement" id="toc-scenario-vs.-general-statement" class="nav-link" data-scroll-target="#scenario-vs.-general-statement"><span class="header-section-number">3.3.7</span> Scenario vs.&nbsp;General Statement</a></li>
+  <li><a href="#user-situation-problem-need-use-case-build-target" id="toc-user-situation-problem-need-use-case-build-target" class="nav-link" data-scroll-target="#user-situation-problem-need-use-case-build-target"><span class="header-section-number">3.3.8</span> User → Situation → Problem → Need → Use Case → Build Target</a></li>
+  </ul></li>
+  <li><a href="#building-language-vocabulary" id="toc-building-language-vocabulary" class="nav-link" data-scroll-target="#building-language-vocabulary"><span class="header-section-number">3.4</span> Building Language Vocabulary</a></li>
+  <li><a href="#sentence-patterns" id="toc-sentence-patterns" class="nav-link" data-scroll-target="#sentence-patterns"><span class="header-section-number">3.5</span> Sentence Patterns</a></li>
+  <li><a href="#diagnostic-questions" id="toc-diagnostic-questions" class="nav-link" data-scroll-target="#diagnostic-questions"><span class="header-section-number">3.6</span> Diagnostic Questions</a></li>
+  <li><a href="#concrete-examples" id="toc-concrete-examples" class="nav-link" data-scroll-target="#concrete-examples"><span class="header-section-number">3.7</span> Concrete Examples</a>
+  <ul class="collapse">
+  <li><a href="#example-1-the-cli-agent-grounded" id="toc-example-1-the-cli-agent-grounded" class="nav-link" data-scroll-target="#example-1-the-cli-agent-grounded"><span class="header-section-number">3.7.1</span> Example 1: The CLI Agent (Grounded)</a></li>
+  <li><a href="#example-2-the-personal-knowledge-tool" id="toc-example-2-the-personal-knowledge-tool" class="nav-link" data-scroll-target="#example-2-the-personal-knowledge-tool"><span class="header-section-number">3.7.2</span> Example 2: The Personal Knowledge Tool</a></li>
+  <li><a href="#example-3-building-for-self-vs.-building-for-others" id="toc-example-3-building-for-self-vs.-building-for-others" class="nav-link" data-scroll-target="#example-3-building-for-self-vs.-building-for-others"><span class="header-section-number">3.7.3</span> Example 3: Building for Self vs.&nbsp;Building for Others</a></li>
+  </ul></li>
+  <li><a href="#chapter-integration" id="toc-chapter-integration" class="nav-link" data-scroll-target="#chapter-integration"><span class="header-section-number">3.8</span> Chapter Integration</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch01.html">Part I — Building Orientation</a></li><li class="breadcrumb-item"><a href="./ch02.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Chapter 2 — Problem, User, and Use Case</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Chapter 2 — Problem, User, and Use Case</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<blockquote class="blockquote">
+<p>Building becomes grounded when the builder can name the user, the situation, the problem, and the use case.</p>
+</blockquote>
+<section id="opening-thesis" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="opening-thesis"><span class="header-section-number">3.1</span> Opening Thesis</h2>
+<p>A buildable object defined in isolation is a hypothesis without a test. It may be internally coherent, precisely bounded, and structurally sound — and yet entirely irrelevant. The builder who can describe what they are building but cannot say who needs it, in what situation, and to solve what problem, has not yet grounded their work in reality.</p>
+<p>Grounding is the act of connecting the buildable object to the context that justifies its existence. This context has three dimensions: a user who experiences a gap between how things are and how they should be; a situation in which that gap becomes salient; and a use case that describes the concrete interaction where value is produced.</p>
+<p>This chapter supplies the vocabulary and framework for grounding. It transforms a buildable object from an abstract construction into a situated response.</p>
+</section>
+<section id="core-problem" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="core-problem"><span class="header-section-number">3.2</span> Core Problem</h2>
+<p>The dominant failure of groundedness manifests as a solution in search of a problem. This is not a rare pathology. It is the default mode of enthusiastic builders. A developer discovers a technology, an architecture, or a pattern and immediately begins building with it, working backward from the solution to find a problem it might solve.</p>
+<p>The symptoms are diagnostic. The builder can describe the system in elaborate technical detail but struggles to articulate who will use it and why. Feature lists are long. Use cases are vague. The value proposition shifts depending on the audience. When pressed, the builder says “it could be used for” — the phrase that betrays the absence of grounding.</p>
+<p>The cost is not just wasted effort. It is the production of systems that are technically competent and practically useless. Systems that work but do not serve. Systems that are correct but irrelevant. The building language exists to prevent this outcome not by discouraging technical ambition, but by ensuring that every technical decision is accountable to a grounded understanding of use.</p>
+<p>The pathology of building a solution in search of a problem often runs deeper. The builder may have genuine insight about a technology or a capability, but they have mistaken the means for the end. A vector database, a large language model, a new framework — these are tools. They are not buildable objects. The work of grounding requires the builder to start from the world as it is, identify the gap, and then select the tool. Not the reverse.</p>
+</section>
+<section id="conceptual-framework" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="conceptual-framework"><span class="header-section-number">3.3</span> Conceptual Framework</h2>
+<p>Grounded building rests on a chain of reasoning that connects the world as it is to the thing that will be built. This chain has six links: user, situation, problem, need, use case, and build target.</p>
+<section id="user" class="level3" data-number="3.3.1">
+<h3 data-number="3.3.1" class="anchored" data-anchor-id="user"><span class="header-section-number">3.3.1</span> User</h3>
+<p>A user is the person or role whose world is different after the system exists. This is not the same as the person who pays for the system, the person who operates it, or the person who requested it. The user is the one whose behavior, experience, or outcome is changed by the artifact.</p>
+<p>Identifying the user is not trivial. Many systems have multiple users, and the builder must decide whose experience is primary. A CLI tool may have an engineer as its primary user, but the team that reads the logs is also a user. The CI/CD pipeline that invokes the tool is a user. The distinction matters because different users have different criteria for success.</p>
+<p>The builder must also distinguish between the user and themselves. Building for oneself is legitimate but limited. Building for others requires the builder to model a mind that is not their own — to understand what another person knows, cares about, and struggles with. This modeling is a skill, not a given. It requires observation, conversation, and the willingness to be wrong.</p>
+</section>
+<section id="builder-vs.-user" class="level3" data-number="3.3.2">
+<h3 data-number="3.3.2" class="anchored" data-anchor-id="builder-vs.-user"><span class="header-section-number">3.3.2</span> Builder vs.&nbsp;User</h3>
+<p>The builder and the user are rarely the same person, and when they are, the builder must exercise vigilance. Building for oneself obscures the gap between what is intuitive to the builder and what is intuitive to others. The builder who knows the architecture, the configuration options, and the intended workflow will naturally underestimate the learning curve and overestimate the clarity of the interface.</p>
+<p>This does not mean building for oneself is invalid. Many great tools began as personal scratch-itches. But the builder must recognize that building for oneself is a special case of grounded building, not the default. It requires the same rigor: naming the user (oneself), the situation, the problem, the need, and the use case. The only difference is that the builder has direct access to the user’s experience. This is an advantage, but only if the builder actually examines that experience rather than assuming it.</p>
+</section>
+<section id="situation" class="level3" data-number="3.3.3">
+<h3 data-number="3.3.3" class="anchored" data-anchor-id="situation"><span class="header-section-number">3.3.3</span> Situation</h3>
+<p>A situation is the set of circumstances in which the user experiences a problem. It includes the user’s environment, tools, constraints, knowledge, and typical workflow. The situation is not the problem. It is the context in which the problem arises.</p>
+<p>Describing the situation forces the builder to be specific. “A developer wants to configure AI models” is a situation, but it is vague. “A developer who uses multiple LLM providers (OpenAI, Anthropic, Ollama) needs to maintain separate configuration files with different formats, API keys, and authentication methods” is a specific situation. The difference is the level of detail about the world as it currently exists.</p>
+</section>
+<section id="problem" class="level3" data-number="3.3.4">
+<h3 data-number="3.3.4" class="anchored" data-anchor-id="problem"><span class="header-section-number">3.3.4</span> Problem</h3>
+<p>A problem is a gap between the current state and a desired state, as experienced by the user in a specific situation. Problems have the following structure:</p>
+<ol type="1">
+<li><strong>Who experiences it.</strong> The user.</li>
+<li><strong>Where it occurs.</strong> The situation.</li>
+<li><strong>What the gap is.</strong> The difference between current and desired.</li>
+<li><strong>Why it matters.</strong> The cost of not closing the gap.</li>
+</ol>
+<p>A genuine problem can be stated without reference to any particular solution. “Managing configuration across multiple AI providers is error-prone and time-consuming” is a problem statement. It does not mention CLI tools, YAML files, or any particular solution. It describes the gap.</p>
+<p>The ability to state the problem independent of the solution is a test of groundedness. If the builder cannot describe the problem without referencing their proposed solution, they have likely reversed the chain — they have a solution and are constructing a problem to justify it.</p>
+</section>
+<section id="need-vs.-desire" class="level3" data-number="3.3.5">
+<h3 data-number="3.3.5" class="anchored" data-anchor-id="need-vs.-desire"><span class="header-section-number">3.3.5</span> Need vs.&nbsp;Desire</h3>
+<p>A need is a requirement that follows from the problem. It is what must be true about any solution that closes the gap. A desire is what the user wants, which may or may not correspond to what the problem requires.</p>
+<p>The distinction is subtle but critical. A user may desire a chat interface because it feels familiar, but the problem of managing multi-provider configuration may require a declarative configuration file, not a conversation. The builder who conflates desire with need will build something the user likes but that does not solve the problem. The builder who ignores desire will build something that solves the problem but that the user will not adopt.</p>
+<p>Skilled building navigates both. It starts with need (what the problem requires) and then considers desire (what makes the solution adoptable). Need constrains. Desire motivates.</p>
+</section>
+<section id="use-case" class="level3" data-number="3.3.6">
+<h3 data-number="3.3.6" class="anchored" data-anchor-id="use-case"><span class="header-section-number">3.3.6</span> Use Case</h3>
+<p>A use case is a concrete description of an interaction between a user and a system that produces value. It has three parts:</p>
+<ol type="1">
+<li><strong>The user’s goal.</strong> What the user is trying to accomplish.</li>
+<li><strong>The steps.</strong> What the user does and what the system does in response.</li>
+<li><strong>The outcome.</strong> What counts as success.</li>
+</ol>
+<p>A use case is not a feature list. It is a narrative of value production. “The user runs <code>ai-config init</code> and is guided through setting up their first provider” is a use case. It describes a specific interaction with a specific outcome. It can be tested. It can be implemented. It can be validated with users.</p>
+</section>
+<section id="scenario-vs.-general-statement" class="level3" data-number="3.3.7">
+<h3 data-number="3.3.7" class="anchored" data-anchor-id="scenario-vs.-general-statement"><span class="header-section-number">3.3.7</span> Scenario vs.&nbsp;General Statement</h3>
+<p>A scenario is a use case situated in a particular context with specific details. “Alice, a machine learning engineer at a startup, needs to configure access to both OpenAI and a local Llama model running on her M2 Mac. She runs <code>ai-config init</code> and the tool detects her existing environment, prompts her for missing credentials, and generates a working configuration file.” This is a scenario. It is concrete, named, and detailed.</p>
+<p>A general statement — “users need to configure AI models” — is not a scenario. It is a category. Scenarios force specificity. They expose assumptions. They make the building language real.</p>
+<p>The discipline of writing scenarios is one of the most effective grounding practices in the building language. A single well-written scenario reveals more about what needs to be built than pages of requirements. It does so because it forces the builder to make choices that abstractions allow them to defer.</p>
+</section>
+<section id="user-situation-problem-need-use-case-build-target" class="level3" data-number="3.3.8">
+<h3 data-number="3.3.8" class="anchored" data-anchor-id="user-situation-problem-need-use-case-build-target"><span class="header-section-number">3.3.8</span> User → Situation → Problem → Need → Use Case → Build Target</h3>
+<p>This chain is the grounding sequence. Each link depends on the previous:</p>
+<ul>
+<li>The <strong>user</strong> is identified.</li>
+<li>The <strong>situation</strong> the user is in is described.</li>
+<li>The <strong>problem</strong> the user experiences in that situation is stated.</li>
+<li>The <strong>need</strong> that must be met to solve the problem is derived.</li>
+<li>The <strong>use case</strong> that satisfies the need is designed.</li>
+<li>The <strong>build target</strong> — the thing to be built — is defined by the collection of use cases.</li>
+</ul>
+<p>Each link forces precision. A builder who can trace this chain from end to end has a grounded build. A builder who cannot has a buildable object in search of a reason to exist.</p>
+</section>
+</section>
+<section id="building-language-vocabulary" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="building-language-vocabulary"><span class="header-section-number">3.4</span> Building Language Vocabulary</h2>
+<p><strong>User.</strong> The person or role whose world is different after the system exists. Not necessarily the payer, operator, or requester.</p>
+<p><strong>Builder.</strong> The person constructing the system. May overlap with user, but the distinction must be maintained for rigor.</p>
+<p><strong>Situation.</strong> The set of circumstances — environment, tools, knowledge, workflow — in which the user experiences a problem.</p>
+<p><strong>Problem.</strong> A gap between current and desired state, experienced by a user in a specific situation. Stated without reference to a solution.</p>
+<p><strong>Need.</strong> A requirement that follows from the problem. What must be true about any solution.</p>
+<p><strong>Desire.</strong> What the user wants. May or may not correspond to need.</p>
+<p><strong>Pain Point.</strong> A problem severe enough that the user is motivated to change their behavior or invest resources to solve it.</p>
+<p><strong>Use Case.</strong> A concrete description of an interaction between user and system that produces value. Includes user goal, steps, and outcome.</p>
+<p><strong>Scenario.</strong> A use case situated in a specific context with named actors and concrete details.</p>
+<p><strong>Job to Be Done.</strong> The progress the user is trying to make in a particular circumstance. A framing that emphasizes the user’s goal rather than the system’s function.</p>
+</section>
+<section id="sentence-patterns" class="level2" data-number="3.5">
+<h2 data-number="3.5" class="anchored" data-anchor-id="sentence-patterns"><span class="header-section-number">3.5</span> Sentence Patterns</h2>
+<p><strong>User identification pattern:</strong> &gt; “The primary user of this system is [role]. This system changes [what] for them.” Used to anchor all subsequent decisions to a specific user.</p>
+<p><strong>Problem statement pattern:</strong> &gt; “<a href="#user">User</a>, in <a href="#situation">situation</a>, experiences <a href="#problem">problem</a>. This matters because [cost of not solving].” Used to state the problem without referencing a solution.</p>
+<p><strong>Need derivation pattern:</strong> &gt; “Because <a href="#problem">problem</a>, any solution must [need]. This is a constraint on the solution space.” Used to derive needs from problems.</p>
+<p><strong>Use case declaration pattern:</strong> &gt; “The user [goal]. The system [response]. The outcome [value produced].” Used to specify concrete interactions.</p>
+<p><strong>Scenario writing pattern:</strong> &gt; “[Name], a [role] in [context], wants to [goal]. Currently, they [current behavior]. They try to [action]. The system [response]. The result [outcome].” Used to produce grounded, testable scenarios.</p>
+<p><strong>Grounding check pattern:</strong> &gt; “If I cannot write a scenario for this feature, I do not understand the use case. If I do not understand the use case, I should not build the feature.” Used as a discipline rule.</p>
+</section>
+<section id="diagnostic-questions" class="level2" data-number="3.6">
+<h2 data-number="3.6" class="anchored" data-anchor-id="diagnostic-questions"><span class="header-section-number">3.6</span> Diagnostic Questions</h2>
+<ol type="1">
+<li><p>Can I name the primary user of this system? Can I describe their role, context, and goals without referencing the system?</p></li>
+<li><p>Can I state the problem this system solves without mentioning the system itself? If the problem statement includes my solution, I am constructing problems to fit my solution.</p></li>
+<li><p>Do I have at least one concrete scenario — with a named user, specific context, and detailed steps — for each major capability? If not, my understanding of use is abstract, not grounded.</p></li>
+<li><p>Can I distinguish between what the user needs (what the problem requires) and what they desire (what they prefer)? If I have only one list, I am conflating constraints with preferences.</p></li>
+<li><p>Have I identified who is not a user? If everyone is a user, no one is.</p></li>
+<li><p>For each use case, can I describe what success looks like from the user’s perspective, not the system’s? If success is defined in system terms (e.g., “the API returns 200”), I have lost the user.</p></li>
+<li><p>If I am building for others, have I validated my understanding of their problem by observing them, not by asking them what they want? Users are experts on their problems but unreliable designers of solutions.</p></li>
+</ol>
+</section>
+<section id="concrete-examples" class="level2" data-number="3.7">
+<h2 data-number="3.7" class="anchored" data-anchor-id="concrete-examples"><span class="header-section-number">3.7</span> Concrete Examples</h2>
+<section id="example-1-the-cli-agent-grounded" class="level3" data-number="3.7.1">
+<h3 data-number="3.7.1" class="anchored" data-anchor-id="example-1-the-cli-agent-grounded"><span class="header-section-number">3.7.1</span> Example 1: The CLI Agent (Grounded)</h3>
+<p><strong>User:</strong> A software engineer who works across multiple projects, each with different language models, tool configurations, and development workflows.</p>
+<p><strong>Situation:</strong> The engineer spends the first 15-30 minutes of each session setting up context, switching between terminal, browser, and editor. They have to remember which model works best for which task, manage API keys across projects, and manually track what they tried and what worked.</p>
+<p><strong>Problem:</strong> Context switching and manual setup consume time and cognitive energy. Each session begins with friction, and the cost of maintaining accurate mental state across tools and models increases with the number of projects.</p>
+<p><strong>Need:</strong> A tool that remembers project-level configuration, provides consistent access to models from the terminal, and automatically logs execution history for later review.</p>
+<p><strong>Use Case:</strong> The engineer opens a terminal in a project directory and runs <code>ai start</code>. The tool reads the project’s configuration, selects the appropriate model, and presents a command prompt. The engineer types a request. The tool executes it, logs the result, and saves a git snapshot. At the end of the session, the engineer runs <code>ai log</code> to review what happened.</p>
+<p><strong>Build Target:</strong> A CLI agent with project-aware configuration, multi-model routing, execution logging, and git integration.</p>
+</section>
+<section id="example-2-the-personal-knowledge-tool" class="level3" data-number="3.7.2">
+<h3 data-number="3.7.2" class="anchored" data-anchor-id="example-2-the-personal-knowledge-tool"><span class="header-section-number">3.7.2</span> Example 2: The Personal Knowledge Tool</h3>
+<p><strong>User:</strong> A researcher who reads dozens of papers per week and needs to connect ideas across readings.</p>
+<p><strong>Situation:</strong> The researcher uses a combination of PDF annotations, notes in various apps, and memory. Connections between papers are discovered incidentally and lost if not captured immediately. The gap between reading and synthesizing widens over time.</p>
+<p><strong>Problem:</strong> Insight fragments across multiple tools and formats. The researcher cannot reliably trace connections between ideas encountered weeks apart.</p>
+<p><strong>Need:</strong> A system that captures highlights and notes during reading and surfaces connections automatically.</p>
+<p><strong>Use Case:</strong> The researcher reads a paper in their PDF reader, highlights a passage, and adds a note. The system extracts the highlight, indexes it, and checks it against existing notes. If a thematic connection is found, the system surfaces it. Over time, a network of connected ideas emerges.</p>
+<p>Note how the problem is stated without mentioning vector databases, embedding models, or graph databases. The solution is not the starting point. The user, situation, and problem are.</p>
+</section>
+<section id="example-3-building-for-self-vs.-building-for-others" class="level3" data-number="3.7.3">
+<h3 data-number="3.7.3" class="anchored" data-anchor-id="example-3-building-for-self-vs.-building-for-others"><span class="header-section-number">3.7.3</span> Example 3: Building for Self vs.&nbsp;Building for Others</h3>
+<p><strong>Scenario — Building for Self:</strong> A developer builds a script that automates their own deployment workflow. The user is themselves. The situation is their own environment. The problem is their own friction. The build target can be minimal — it only needs to work for one person, on one machine, with one set of conventions.</p>
+<p><strong>Scenario — Building for Others:</strong> The same developer decides to turn this script into a product for their team. The user is now other developers. The situation varies — different operating systems, different project structures, different conventions. The problem is not a single friction point but a category of friction that manifests differently across team members. The build target must now handle variation, provide documentation, and degrade gracefully when assumptions are violated.</p>
+<p>The builder must recognize which scenario they are in. Treating a personal script as if it were a product leads to overbuilding. Treating a team tool as if it were a personal script leads to fragility. Grounding requires knowing which world you are building for.</p>
+</section>
+</section>
+<section id="chapter-integration" class="level2" data-number="3.8">
+<h2 data-number="3.8" class="anchored" data-anchor-id="chapter-integration"><span class="header-section-number">3.8</span> Chapter Integration</h2>
+<p>Chapter 1 equipped the builder to transform an idea into a buildable object — a defined thing with identity, structure, behavior, and boundary. Chapter 2 grounds that buildable object in the context of use. The builder can now say not only what they are building, but who needs it, in what situation, and to solve what problem.</p>
+<p>The grounded buildable object is a build target — something that is defined and situated. But it is not yet constrained enough to build reliably. Two builders with the same build target and the same user understanding will produce different systems if they operate under different constraints and success criteria.</p>
+<p>Chapter 3 supplies the third layer of determinacy: requirements, constraints, and success criteria. These bound the solution space, define what counts as good, and make the outcome of building measurable. The build target becomes not just defined and grounded, but constrained and testable.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch01.html" class="pagination-link" aria-label="Chapter 1 — Idea, Intent, and Buildable Object">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Chapter 1 — Idea, Intent, and Buildable Object</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch03.html" class="pagination-link" aria-label="Chapter 3 — Requirement, Constraint, and Success Criteria">
+        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Chapter 3 — Requirement, Constraint, and Success Criteria</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>11&nbsp; Chapter 10 — Task Decomposition and Build Plan – Building Language</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch11.html" rel="next">
+<link href="./ch09.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-5ccb035bea26c1e21f80f44cf7c27909.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch10.html">Part IV — Execution and Verification Language</a></li><li class="breadcrumb-item"><a href="./ch10.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 10 — Task Decomposition and Build Plan</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Building Language</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Building Orientation</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Chapter 1 — Idea, Intent, and Buildable Object</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Chapter 2 — Problem, User, and Use Case</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Chapter 3 — Requirement, Constraint, and Success Criteria</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Specification Language</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Chapter 4 — From Vague Idea to Clear Spec</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Chapter 5 — Scope, Version, and Non-Goals</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chapter 6 — Acceptance Criteria and Definition of Done</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Design Language</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 7 — Components, Interfaces, and Responsibilities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 8 — Workflow, State, and Data Flow</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 9 — Architecture, Trade-Off, and Design Rationale</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Execution and Verification Language</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch10.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 10 — Task Decomposition and Build Plan</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 11 — Implementation, Integration, and Dependency</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 12 — Testing, Debugging, and Verification</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Delivery and Use Language</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Chapter 13 — Artifact, Release, and Delivery</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Chapter 14 — Usability, Documentation, and Handoff</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Chapter 15 — Operation, Observability, and Reliability</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI — Evolutionary Building System</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 16 — Feedback, Refactor, and Improvement</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Chapter 17 — Roadmap, Scaling, and Project Evolution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Chapter 18 — The Building Loop</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Conclusion</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix A — Core Vocabulary of Building Language</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix B — Diagnostic Question Bank</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix C — Sentence Pattern Library</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix D — The Building Loop Template</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#opening-thesis" id="toc-opening-thesis" class="nav-link active" data-scroll-target="#opening-thesis"><span class="header-section-number">11.1</span> Opening Thesis</a></li>
+  <li><a href="#core-problem" id="toc-core-problem" class="nav-link" data-scroll-target="#core-problem"><span class="header-section-number">11.2</span> Core Problem</a></li>
+  <li><a href="#conceptual-framework" id="toc-conceptual-framework" class="nav-link" data-scroll-target="#conceptual-framework"><span class="header-section-number">11.3</span> Conceptual Framework</a>
+  <ul class="collapse">
+  <li><a href="#task" id="toc-task" class="nav-link" data-scroll-target="#task"><span class="header-section-number">11.3.1</span> Task</a></li>
+  <li><a href="#subtask" id="toc-subtask" class="nav-link" data-scroll-target="#subtask"><span class="header-section-number">11.3.2</span> Subtask</a></li>
+  <li><a href="#milestone" id="toc-milestone" class="nav-link" data-scroll-target="#milestone"><span class="header-section-number">11.3.3</span> Milestone</a></li>
+  <li><a href="#sequence-and-dependency" id="toc-sequence-and-dependency" class="nav-link" data-scroll-target="#sequence-and-dependency"><span class="header-section-number">11.3.4</span> Sequence and Dependency</a></li>
+  <li><a href="#build-plan" id="toc-build-plan" class="nav-link" data-scroll-target="#build-plan"><span class="header-section-number">11.3.5</span> Build Plan</a></li>
+  <li><a href="#execution-unit" id="toc-execution-unit" class="nav-link" data-scroll-target="#execution-unit"><span class="header-section-number">11.3.6</span> Execution Unit</a></li>
+  </ul></li>
+  <li><a href="#building-language-vocabulary" id="toc-building-language-vocabulary" class="nav-link" data-scroll-target="#building-language-vocabulary"><span class="header-section-number">11.4</span> Building Language Vocabulary</a></li>
+  <li><a href="#sentence-patterns" id="toc-sentence-patterns" class="nav-link" data-scroll-target="#sentence-patterns"><span class="header-section-number">11.5</span> Sentence Patterns</a></li>
+  <li><a href="#distinctions" id="toc-distinctions" class="nav-link" data-scroll-target="#distinctions"><span class="header-section-number">11.6</span> Distinctions</a>
+  <ul class="collapse">
+  <li><a href="#task-vs.-idea" id="toc-task-vs.-idea" class="nav-link" data-scroll-target="#task-vs.-idea"><span class="header-section-number">11.6.1</span> Task vs.&nbsp;Idea</a></li>
+  <li><a href="#task-vs.-goal" id="toc-task-vs.-goal" class="nav-link" data-scroll-target="#task-vs.-goal"><span class="header-section-number">11.6.2</span> Task vs.&nbsp;Goal</a></li>
+  <li><a href="#milestone-vs.-task" id="toc-milestone-vs.-task" class="nav-link" data-scroll-target="#milestone-vs.-task"><span class="header-section-number">11.6.3</span> Milestone vs.&nbsp;Task</a></li>
+  <li><a href="#sequence-vs.-priority" id="toc-sequence-vs.-priority" class="nav-link" data-scroll-target="#sequence-vs.-priority"><span class="header-section-number">11.6.4</span> Sequence vs.&nbsp;Priority</a></li>
+  <li><a href="#dependency-vs.-preference" id="toc-dependency-vs.-preference" class="nav-link" data-scroll-target="#dependency-vs.-preference"><span class="header-section-number">11.6.5</span> Dependency vs.&nbsp;Preference</a></li>
+  <li><a href="#execution-unit-vs.-checklist-item" id="toc-execution-unit-vs.-checklist-item" class="nav-link" data-scroll-target="#execution-unit-vs.-checklist-item"><span class="header-section-number">11.6.6</span> Execution Unit vs.&nbsp;Checklist Item</a></li>
+  </ul></li>
+  <li><a href="#diagnostic-questions" id="toc-diagnostic-questions" class="nav-link" data-scroll-target="#diagnostic-questions"><span class="header-section-number">11.7</span> Diagnostic Questions</a></li>
+  <li><a href="#concrete-examples" id="toc-concrete-examples" class="nav-link" data-scroll-target="#concrete-examples"><span class="header-section-number">11.8</span> Concrete Examples</a>
+  <ul class="collapse">
+  <li><a href="#ai-engineering" id="toc-ai-engineering" class="nav-link" data-scroll-target="#ai-engineering"><span class="header-section-number">11.8.1</span> AI Engineering</a></li>
+  <li><a href="#cli-agent-development" id="toc-cli-agent-development" class="nav-link" data-scroll-target="#cli-agent-development"><span class="header-section-number">11.8.2</span> CLI Agent Development</a></li>
+  <li><a href="#software-tool" id="toc-software-tool" class="nav-link" data-scroll-target="#software-tool"><span class="header-section-number">11.8.3</span> Software Tool</a></li>
+  <li><a href="#book-writing" id="toc-book-writing" class="nav-link" data-scroll-target="#book-writing"><span class="header-section-number">11.8.4</span> Book Writing</a></li>
+  <li><a href="#blueprint-architecture" id="toc-blueprint-architecture" class="nav-link" data-scroll-target="#blueprint-architecture"><span class="header-section-number">11.8.5</span> Blueprint Architecture</a></li>
+  </ul></li>
+  <li><a href="#chapter-integration" id="toc-chapter-integration" class="nav-link" data-scroll-target="#chapter-integration"><span class="header-section-number">11.9</span> Chapter Integration</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch10.html">Part IV — Execution and Verification Language</a></li><li class="breadcrumb-item"><a href="./ch10.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 10 — Task Decomposition and Build Plan</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 10 — Task Decomposition and Build Plan</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="opening-thesis" class="level2" data-number="11.1">
+<h2 data-number="11.1" class="anchored" data-anchor-id="opening-thesis"><span class="header-section-number">11.1</span> Opening Thesis</h2>
+<p>The ability to decompose a goal into executable, verifiable tasks is the bridge between intention and action. A build plan without decomposition is a wish; tasks without a plan are chaos. The builder who cannot break down work cannot reliably complete it, and the builder who breaks it down without understanding dependencies will find that the parts do not assemble into a whole. Task decomposition is the discipline of translating the language of outcome into the language of action.</p>
+</section>
+<section id="core-problem" class="level2" data-number="11.2">
+<h2 data-number="11.2" class="anchored" data-anchor-id="core-problem"><span class="header-section-number">11.2</span> Core Problem</h2>
+<p>Most builders fail not because they lack skill but because they cannot make their work small enough to execute or large enough to matter. Two failure modes recur across every discipline. The first is the monolithic task: a single item on a to-do list that secretly contains weeks of unexamined work. “Implement authentication” is not a task; it is a project. When a builder assigns a monolithic task to themselves or to a team, they lose the ability to track progress, identify blockers, or adjust course. The task becomes a black box that is either “not started” or “done,” with no visibility into what lies between.</p>
+<p>The second failure mode is fragmentation: decomposition so fine that the plan becomes a distraction. When every function call becomes a task, the builder spends more time updating the plan than executing it. The cost of tracking exceeds the cost of doing. Fragmentation obscures the meaningful structure of the work — the dependencies, the critical path, the milestones that actually indicate progress.</p>
+<p>Between these two extremes lies the discipline of decomposition: finding the granularity at which a task is independently actionable, independently verifiable, and meaningfully connected to the larger goal.</p>
+</section>
+<section id="conceptual-framework" class="level2" data-number="11.3">
+<h2 data-number="11.3" class="anchored" data-anchor-id="conceptual-framework"><span class="header-section-number">11.3</span> Conceptual Framework</h2>
+<section id="task" class="level3" data-number="11.3.1">
+<h3 data-number="11.3.1" class="anchored" data-anchor-id="task"><span class="header-section-number">11.3.1</span> Task</h3>
+<p>A task is the smallest unit of work that a builder assigns, executes, and verifies as a single operation. A task has three properties: a clear precondition (what must be true before starting), a clear action (what the builder does), and a clear acceptance criterion (what must be true when finished). A task that lacks any of these three properties is not a well-formed task. It is a wish, a reminder, or a fragment.</p>
+</section>
+<section id="subtask" class="level3" data-number="11.3.2">
+<h3 data-number="11.3.2" class="anchored" data-anchor-id="subtask"><span class="header-section-number">11.3.2</span> Subtask</h3>
+<p>A subtask is a task that exists within the scope of a larger task. The relationship is hierarchical but not arbitrary. A well-formed parent task decomposes into subtasks whose combined completion satisfies the parent’s acceptance criterion. This is the decomposition invariant: the sum of the subtask verifications must logically imply the parent verification. If completing subtasks A, B, and C does not guarantee that the parent task is done, the decomposition is incorrect.</p>
+</section>
+<section id="milestone" class="level3" data-number="11.3.3">
+<h3 data-number="11.3.3" class="anchored" data-anchor-id="milestone"><span class="header-section-number">11.3.3</span> Milestone</h3>
+<p>A milestone is a task or set of tasks whose completion produces a meaningful, inspectable change in the state of the system. A milestone differs from a task not in kind but in significance. It marks a point at which the builder can pause, inspect, and decide whether to continue, redirect, or stop. Milestones are the checkpoints of a build plan. They define the rhythm of evaluation.</p>
+</section>
+<section id="sequence-and-dependency" class="level3" data-number="11.3.4">
+<h3 data-number="11.3.4" class="anchored" data-anchor-id="sequence-and-dependency"><span class="header-section-number">11.3.4</span> Sequence and Dependency</h3>
+<p>A sequence is an ordering of tasks. A dependency is a constraint that forces that ordering. If task B depends on task A, then B cannot begin until A is complete. Dependencies are the skeleton of a build plan. They determine the critical path: the longest chain of dependent tasks that sets the minimum possible completion time.</p>
+<p>Not all orderings are dependencies. Many tasks can proceed in parallel. The builder’s job is to identify which orderings are forced by the nature of the work and which are merely convenient. Enforced dependencies come from shared resources, information requirements, or structural constraints. Convenient orderings come from preference, habit, or workflow aesthetics. Treating preferences as dependencies introduces artificial serialization that lengthens the build.</p>
+</section>
+<section id="build-plan" class="level3" data-number="11.3.5">
+<h3 data-number="11.3.5" class="anchored" data-anchor-id="build-plan"><span class="header-section-number">11.3.5</span> Build Plan</h3>
+<p>A build plan is a structured set of tasks, subtasks, milestones, sequences, and dependencies that defines how a goal will be achieved. It is not a schedule, though it may inform one. It is not a list, though it contains one. A build plan is a map of the work: it shows what must be done, in what order, and how each piece connects to the whole.</p>
+</section>
+<section id="execution-unit" class="level3" data-number="11.3.6">
+<h3 data-number="11.3.6" class="anchored" data-anchor-id="execution-unit"><span class="header-section-number">11.3.6</span> Execution Unit</h3>
+<p>An execution unit is the smallest amount of work the builder commits to completing before re-evaluating the plan. It differs from a task in that it is defined by time and attention rather than by logical structure. A task may span multiple execution units, or a single execution unit may contain multiple small tasks. The execution unit is the rhythm of work, not the structure of work. It is the answer to: “What will I finish in the next session?”</p>
+</section>
+</section>
+<section id="building-language-vocabulary" class="level2" data-number="11.4">
+<h2 data-number="11.4" class="anchored" data-anchor-id="building-language-vocabulary"><span class="header-section-number">11.4</span> Building Language Vocabulary</h2>
+<ul>
+<li><strong>Task</strong>: A unit of work with a precondition, an action, and an acceptance criterion.</li>
+<li><strong>Subtask</strong>: A task nested within a parent task, whose completion contributes to the parent’s acceptance criterion.</li>
+<li><strong>Milestone</strong>: A significant point in the build plan where the system’s state changes in an inspectable way.</li>
+<li><strong>Sequence</strong>: The order in which tasks are performed.</li>
+<li><strong>Dependency</strong>: A constraint that forces one task to precede another.</li>
+<li><strong>Build Plan</strong>: A structured representation of tasks, subtasks, milestones, sequences, and dependencies that guides execution.</li>
+<li><strong>Execution Unit</strong>: The amount of work committed to before the next evaluation point.</li>
+<li><strong>Decomposition Invariant</strong>: The principle that the completion of all subtasks must logically guarantee the completion of the parent task.</li>
+</ul>
+</section>
+<section id="sentence-patterns" class="level2" data-number="11.5">
+<h2 data-number="11.5" class="anchored" data-anchor-id="sentence-patterns"><span class="header-section-number">11.5</span> Sentence Patterns</h2>
+<p>The following patterns give the builder a concrete vocabulary for decomposition:</p>
+<ul>
+<li>“This goal decomposes into the following milestones: …”</li>
+<li>“Before I can begin task B, I must complete task A, because …”</li>
+<li>“The acceptance criterion for this task is: …”</li>
+<li>“This dependency is structural, not preferential, because …”</li>
+<li>“The critical path runs through tasks: …”</li>
+<li>“This subtask list does not satisfy the decomposition invariant because …”</li>
+<li>“The execution unit for this session is: …”</li>
+<li>“This milestone is complete when …”</li>
+<li>“These two tasks have no dependency and may proceed in parallel.”</li>
+</ul>
+</section>
+<section id="distinctions" class="level2" data-number="11.6">
+<h2 data-number="11.6" class="anchored" data-anchor-id="distinctions"><span class="header-section-number">11.6</span> Distinctions</h2>
+<section id="task-vs.-idea" class="level3" data-number="11.6.1">
+<h3 data-number="11.6.1" class="anchored" data-anchor-id="task-vs.-idea"><span class="header-section-number">11.6.1</span> Task vs.&nbsp;Idea</h3>
+<p>An idea is a thought about what could be built. A task is a commitment to build something specific. Ideas have no acceptance criteria. Tasks do. The builder’s discipline is to convert ideas into tasks before attempting to execute them. Every idea that remains untasked is a distraction.</p>
+</section>
+<section id="task-vs.-goal" class="level3" data-number="11.6.2">
+<h3 data-number="11.6.2" class="anchored" data-anchor-id="task-vs.-goal"><span class="header-section-number">11.6.2</span> Task vs.&nbsp;Goal</h3>
+<p>A goal is an outcome. A task is an action. Goals describe desired states; tasks describe the work that produces them. A goal without associated tasks is a fantasy. A task without an associated goal is busywork. The relationship is one-to-many: a single goal decomposes into many tasks.</p>
+</section>
+<section id="milestone-vs.-task" class="level3" data-number="11.6.3">
+<h3 data-number="11.6.3" class="anchored" data-anchor-id="milestone-vs.-task"><span class="header-section-number">11.6.3</span> Milestone vs.&nbsp;Task</h3>
+<p>Every milestone is a task, but not every task is a milestone. The difference is significance. A milestone marks a point where the builder can make a decision: continue, redirect, or stop. Tasks that are not milestones may be completed without a decision point. The builder should err on the side of having too many milestones rather than too few. An invisible milestone is a missed opportunity to evaluate.</p>
+</section>
+<section id="sequence-vs.-priority" class="level3" data-number="11.6.4">
+<h3 data-number="11.6.4" class="anchored" data-anchor-id="sequence-vs.-priority"><span class="header-section-number">11.6.4</span> Sequence vs.&nbsp;Priority</h3>
+<p>Sequence answers the question “in what order?” Priority answers the question “what matters most?” These are often confused. A high-priority task may be sequenced later because it depends on lower-priority work. Priority guides attention; sequence guides execution. The builder needs both, and must not conflate them.</p>
+</section>
+<section id="dependency-vs.-preference" class="level3" data-number="11.6.5">
+<h3 data-number="11.6.5" class="anchored" data-anchor-id="dependency-vs.-preference"><span class="header-section-number">11.6.5</span> Dependency vs.&nbsp;Preference</h3>
+<p>A dependency is a constraint that the builder cannot reasonably circumvent. If the database schema has not been designed, the API layer cannot be built. That is a dependency. If the builder prefers to write the API layer before the testing framework but could reverse the order without structural harm, that is a preference. The builder who treats preferences as dependencies creates artificial serialization. The builder who treats dependencies as preferences creates chaos.</p>
+</section>
+<section id="execution-unit-vs.-checklist-item" class="level3" data-number="11.6.6">
+<h3 data-number="11.6.6" class="anchored" data-anchor-id="execution-unit-vs.-checklist-item"><span class="header-section-number">11.6.6</span> Execution Unit vs.&nbsp;Checklist Item</h3>
+<p>A checklist item is a thing to remember. An execution unit is a commitment of time and attention. Checklists help the builder not forget; execution units help the builder make progress. An execution unit has a scope that fits within a single work session. A checklist item may span many sessions. Confusing the two leads to fragmented attention and unfinished work.</p>
+</section>
+</section>
+<section id="diagnostic-questions" class="level2" data-number="11.7">
+<h2 data-number="11.7" class="anchored" data-anchor-id="diagnostic-questions"><span class="header-section-number">11.7</span> Diagnostic Questions</h2>
+<p>The builder should ask these questions of every task and every plan:</p>
+<ul>
+<li>Does this task have a clear precondition, action, and acceptance criterion?</li>
+<li>If I complete all the subtasks, is the parent task necessarily complete?</li>
+<li>Which of these orderings are genuine dependencies, and which are preferences?</li>
+<li>What is the critical path through this build plan?</li>
+<li>Where are the milestones where I will stop and evaluate?</li>
+<li>Is any task on this plan actually a project disguised as a task?</li>
+<li>Am I tracking too finely or too coarsely for this phase of the build?</li>
+<li>What is the next execution unit I will complete before re-evaluating?</li>
+</ul>
+</section>
+<section id="concrete-examples" class="level2" data-number="11.8">
+<h2 data-number="11.8" class="anchored" data-anchor-id="concrete-examples"><span class="header-section-number">11.8</span> Concrete Examples</h2>
+<section id="ai-engineering" class="level3" data-number="11.8.1">
+<h3 data-number="11.8.1" class="anchored" data-anchor-id="ai-engineering"><span class="header-section-number">11.8.1</span> AI Engineering</h3>
+<p>An AI engineer building a retrieval-augmented generation pipeline decomposes the work into: embedding model selection, vector database setup, query preprocessing, retrieval logic, prompt construction, response generation, and evaluation. Each of these is a task with a clear acceptance criterion. The dependency chain runs from embedding model (must be selected before vector database can be configured) through retrieval logic (must be built before prompt construction can be tested). The first milestone is a working retrieval loop with a hardcoded query. The second milestone is end-to-end generation with a single test case. Each milestone is inspectable and provides a decision point.</p>
+</section>
+<section id="cli-agent-development" class="level3" data-number="11.8.2">
+<h3 data-number="11.8.2" class="anchored" data-anchor-id="cli-agent-development"><span class="header-section-number">11.8.2</span> CLI Agent Development</h3>
+<p>A builder creating a CLI agent decomposes the goal into: command parsing, subcommand routing, argument validation, core logic execution, output formatting, error handling, and testing. The critical dependency is command parsing: nothing else can be built until the parser defines the interface. The first milestone is a parsed command that prints a confirmation. The second milestone is a single working subcommand. Each milestone allows the builder to verify that the architecture is sound before adding complexity.</p>
+</section>
+<section id="software-tool" class="level3" data-number="11.8.3">
+<h3 data-number="11.8.3" class="anchored" data-anchor-id="software-tool"><span class="header-section-number">11.8.3</span> Software Tool</h3>
+<p>A developer building a REST API decomposes the work into: schema design, model layer, endpoint stubs, authentication, business logic, error handling, integration tests, and deployment configuration. The milestones are: a single endpoint returning a hardcoded response, a single endpoint reading from the database, authentication working end-to-end, all endpoints returning correct responses, and the full test suite passing in a staging environment.</p>
+</section>
+<section id="book-writing" class="level3" data-number="11.8.4">
+<h3 data-number="11.8.4" class="anchored" data-anchor-id="book-writing"><span class="header-section-number">11.8.4</span> Book Writing</h3>
+<p>An author writing a nonfiction book decomposes the goal into: outline completion, chapter drafts, structural revision, line editing, figure creation, and proofreading. The milestones are: approved outline, first complete draft, structural review complete, final manuscript. Each milestone has an acceptance criterion that is unambiguous: the outline is approved when all chapters are defined with core claims. The draft is complete when every chapter has a first pass.</p>
+</section>
+<section id="blueprint-architecture" class="level3" data-number="11.8.5">
+<h3 data-number="11.8.5" class="anchored" data-anchor-id="blueprint-architecture"><span class="header-section-number">11.8.5</span> Blueprint Architecture</h3>
+<p>A builder working with blueprints decomposes the specification into: component identification, interface definition, dependency mapping, scaffold generation, implementation, and verification. The first milestone is a validated component map. The second milestone is a generated scaffold that compiles. The third milestone is a single working end-to-end flow.</p>
+</section>
+</section>
+<section id="chapter-integration" class="level2" data-number="11.9">
+<h2 data-number="11.9" class="anchored" data-anchor-id="chapter-integration"><span class="header-section-number">11.9</span> Chapter Integration</h2>
+<p>This chapter has given the builder the language to decompose goals into executable, verifiable tasks and to assemble those tasks into a coherent build plan. The next chapter, Chapter 11, addresses what happens when those tasks are actually executed: how individual implementations are integrated into a functioning system, how dependencies are managed during construction, and how the builder handles the inevitable tensions between parts that must work together. Task decomposition answers “what to build in what order.” Implementation and integration answer “how to make what was built actually work as a whole.” The two chapters together form the core of the execution discipline: first plan, then build, then connect.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch09.html" class="pagination-link" aria-label="Chapter 9 — Architecture, Trade-Off, and Design Rationale">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 9 — Architecture, Trade-Off, and Design Rationale</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch11.html" class="pagination-link" aria-label="Chapter 11 — Implementation, Integration, and Dependency">
+        <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 11 — Implementation, Integration, and Dependency</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

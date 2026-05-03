@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>13&nbsp; Chapter 12 — Testing, Debugging, and Verification – Building Language</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch13.html" rel="next">
+<link href="./ch11.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-5ccb035bea26c1e21f80f44cf7c27909.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch10.html">Part IV — Execution and Verification Language</a></li><li class="breadcrumb-item"><a href="./ch12.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 12 — Testing, Debugging, and Verification</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Building Language</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Building Orientation</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Chapter 1 — Idea, Intent, and Buildable Object</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Chapter 2 — Problem, User, and Use Case</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Chapter 3 — Requirement, Constraint, and Success Criteria</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Specification Language</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Chapter 4 — From Vague Idea to Clear Spec</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Chapter 5 — Scope, Version, and Non-Goals</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chapter 6 — Acceptance Criteria and Definition of Done</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Design Language</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 7 — Components, Interfaces, and Responsibilities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 8 — Workflow, State, and Data Flow</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 9 — Architecture, Trade-Off, and Design Rationale</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Execution and Verification Language</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 10 — Task Decomposition and Build Plan</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 11 — Implementation, Integration, and Dependency</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch12.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 12 — Testing, Debugging, and Verification</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Delivery and Use Language</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Chapter 13 — Artifact, Release, and Delivery</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Chapter 14 — Usability, Documentation, and Handoff</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Chapter 15 — Operation, Observability, and Reliability</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI — Evolutionary Building System</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 16 — Feedback, Refactor, and Improvement</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Chapter 17 — Roadmap, Scaling, and Project Evolution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Chapter 18 — The Building Loop</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Conclusion</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix A — Core Vocabulary of Building Language</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix B — Diagnostic Question Bank</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix C — Sentence Pattern Library</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix D — The Building Loop Template</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#opening-thesis" id="toc-opening-thesis" class="nav-link active" data-scroll-target="#opening-thesis"><span class="header-section-number">13.1</span> Opening Thesis</a></li>
+  <li><a href="#core-problem" id="toc-core-problem" class="nav-link" data-scroll-target="#core-problem"><span class="header-section-number">13.2</span> Core Problem</a></li>
+  <li><a href="#conceptual-framework" id="toc-conceptual-framework" class="nav-link" data-scroll-target="#conceptual-framework"><span class="header-section-number">13.3</span> Conceptual Framework</a>
+  <ul class="collapse">
+  <li><a href="#test" id="toc-test" class="nav-link" data-scroll-target="#test"><span class="header-section-number">13.3.1</span> Test</a></li>
+  <li><a href="#bug" id="toc-bug" class="nav-link" data-scroll-target="#bug"><span class="header-section-number">13.3.2</span> Bug</a></li>
+  <li><a href="#error-and-failure" id="toc-error-and-failure" class="nav-link" data-scroll-target="#error-and-failure"><span class="header-section-number">13.3.3</span> Error and Failure</a></li>
+  <li><a href="#debugging" id="toc-debugging" class="nav-link" data-scroll-target="#debugging"><span class="header-section-number">13.3.4</span> Debugging</a></li>
+  <li><a href="#verification" id="toc-verification" class="nav-link" data-scroll-target="#verification"><span class="header-section-number">13.3.5</span> Verification</a></li>
+  <li><a href="#regression" id="toc-regression" class="nav-link" data-scroll-target="#regression"><span class="header-section-number">13.3.6</span> Regression</a></li>
+  <li><a href="#edge-case" id="toc-edge-case" class="nav-link" data-scroll-target="#edge-case"><span class="header-section-number">13.3.7</span> Edge Case</a></li>
+  </ul></li>
+  <li><a href="#building-language-vocabulary" id="toc-building-language-vocabulary" class="nav-link" data-scroll-target="#building-language-vocabulary"><span class="header-section-number">13.4</span> Building Language Vocabulary</a></li>
+  <li><a href="#sentence-patterns" id="toc-sentence-patterns" class="nav-link" data-scroll-target="#sentence-patterns"><span class="header-section-number">13.5</span> Sentence Patterns</a></li>
+  <li><a href="#distinctions" id="toc-distinctions" class="nav-link" data-scroll-target="#distinctions"><span class="header-section-number">13.6</span> Distinctions</a>
+  <ul class="collapse">
+  <li><a href="#test-vs.-verification" id="toc-test-vs.-verification" class="nav-link" data-scroll-target="#test-vs.-verification"><span class="header-section-number">13.6.1</span> Test vs.&nbsp;Verification</a></li>
+  <li><a href="#error-vs.-failure" id="toc-error-vs.-failure" class="nav-link" data-scroll-target="#error-vs.-failure"><span class="header-section-number">13.6.2</span> Error vs.&nbsp;Failure</a></li>
+  <li><a href="#bug-vs.-design-flaw" id="toc-bug-vs.-design-flaw" class="nav-link" data-scroll-target="#bug-vs.-design-flaw"><span class="header-section-number">13.6.3</span> Bug vs.&nbsp;Design Flaw</a></li>
+  <li><a href="#debugging-vs.-guessing" id="toc-debugging-vs.-guessing" class="nav-link" data-scroll-target="#debugging-vs.-guessing"><span class="header-section-number">13.6.4</span> Debugging vs.&nbsp;Guessing</a></li>
+  <li><a href="#regression-vs.-new-bug" id="toc-regression-vs.-new-bug" class="nav-link" data-scroll-target="#regression-vs.-new-bug"><span class="header-section-number">13.6.5</span> Regression vs.&nbsp;New Bug</a></li>
+  <li><a href="#edge-case-vs.-normal-case" id="toc-edge-case-vs.-normal-case" class="nav-link" data-scroll-target="#edge-case-vs.-normal-case"><span class="header-section-number">13.6.6</span> Edge Case vs.&nbsp;Normal Case</a></li>
+  </ul></li>
+  <li><a href="#diagnostic-questions" id="toc-diagnostic-questions" class="nav-link" data-scroll-target="#diagnostic-questions"><span class="header-section-number">13.7</span> Diagnostic Questions</a></li>
+  <li><a href="#concrete-examples" id="toc-concrete-examples" class="nav-link" data-scroll-target="#concrete-examples"><span class="header-section-number">13.8</span> Concrete Examples</a>
+  <ul class="collapse">
+  <li><a href="#ai-engineering" id="toc-ai-engineering" class="nav-link" data-scroll-target="#ai-engineering"><span class="header-section-number">13.8.1</span> AI Engineering</a></li>
+  <li><a href="#cli-agent-development" id="toc-cli-agent-development" class="nav-link" data-scroll-target="#cli-agent-development"><span class="header-section-number">13.8.2</span> CLI Agent Development</a></li>
+  <li><a href="#software-tools-and-api-services" id="toc-software-tools-and-api-services" class="nav-link" data-scroll-target="#software-tools-and-api-services"><span class="header-section-number">13.8.3</span> Software Tools and API Services</a></li>
+  <li><a href="#book-writing" id="toc-book-writing" class="nav-link" data-scroll-target="#book-writing"><span class="header-section-number">13.8.4</span> Book Writing</a></li>
+  <li><a href="#blueprint-architecture" id="toc-blueprint-architecture" class="nav-link" data-scroll-target="#blueprint-architecture"><span class="header-section-number">13.8.5</span> Blueprint Architecture</a></li>
+  </ul></li>
+  <li><a href="#chapter-integration" id="toc-chapter-integration" class="nav-link" data-scroll-target="#chapter-integration"><span class="header-section-number">13.9</span> Chapter Integration</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch10.html">Part IV — Execution and Verification Language</a></li><li class="breadcrumb-item"><a href="./ch12.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 12 — Testing, Debugging, and Verification</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 12 — Testing, Debugging, and Verification</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="opening-thesis" class="level2" data-number="13.1">
+<h2 data-number="13.1" class="anchored" data-anchor-id="opening-thesis"><span class="header-section-number">13.1</span> Opening Thesis</h2>
+<p>Testing asks whether the system works. Debugging asks why it does not. Verification asks whether it satisfies the specification. These three activities are often conflated, but they serve fundamentally different purposes and demand fundamentally different skills. Testing produces evidence. Debugging produces understanding. Verification produces judgment. The builder who tests without debugging accumulates evidence without understanding. The builder who debugs without testing fixes symptoms without knowing the full extent of the problem. The builder who verifies without testing or debugging judges a system whose behavior is unknown. The three must be practiced together, in disciplined relationship, to produce systems whose behavior is understood and whose correctness is established by evidence.</p>
+</section>
+<section id="core-problem" class="level2" data-number="13.2">
+<h2 data-number="13.2" class="anchored" data-anchor-id="core-problem"><span class="header-section-number">13.2</span> Core Problem</h2>
+<p>Builders routinely confuse testing with verification, debugging with guesswork, and regression with new bugs. The result is a cycle of false confidence followed by surprise failure. A test suite passes, so the builder believes the system is correct — but the tests only cover a fraction of the possible behaviors. A bug appears, so the builder makes a change — but the change is based on a hypothesis that was never tested. A new version breaks something that used to work, so the builder calls it a regression — but it might be a new bug that existed in the old version too, masked by coincidence.</p>
+<p>The root cause is the lack of a disciplined framework for distinguishing between kinds of failure and kinds of investigation. Without this framework, builders spend their time on activities that feel productive but produce no reliable knowledge about the system.</p>
+</section>
+<section id="conceptual-framework" class="level2" data-number="13.3">
+<h2 data-number="13.3" class="anchored" data-anchor-id="conceptual-framework"><span class="header-section-number">13.3</span> Conceptual Framework</h2>
+<section id="test" class="level3" data-number="13.3.1">
+<h3 data-number="13.3.1" class="anchored" data-anchor-id="test"><span class="header-section-number">13.3.1</span> Test</h3>
+<p>A test is a procedure that exercises a system or component under controlled conditions and produces a pass or fail result relative to an expected outcome. Tests are the unit of evidence in building. A test has three parts: a precondition (the state of the system before the test), an action (what the builder does to the system), and an expected outcome (what the system should do in response). A test that lacks any of these three parts is not a test; it is an experiment.</p>
+<p>Tests exist at multiple granularities: unit tests verify individual components, integration tests verify connections between components, system tests verify the whole system, and acceptance tests verify that the system satisfies the user’s requirements. Each granularity answers a different question, and each has a different cost. The builder must decide which questions to ask with which tests, and how much evidence is sufficient.</p>
+</section>
+<section id="bug" class="level3" data-number="13.3.2">
+<h3 data-number="13.3.2" class="anchored" data-anchor-id="bug"><span class="header-section-number">13.3.2</span> Bug</h3>
+<p>A bug is a flaw in the system that causes it to behave incorrectly relative to its specification. Bugs are not accidents; they are the result of specific, identifiable causes. They may originate in the code, in the specification, in the build environment, in the data, or in the assumptions of the builder. Identifying the cause is the first step toward fixing the bug. But the cause is not always where the symptom appears.</p>
+</section>
+<section id="error-and-failure" class="level3" data-number="13.3.3">
+<h3 data-number="13.3.3" class="anchored" data-anchor-id="error-and-failure"><span class="header-section-number">13.3.3</span> Error and Failure</h3>
+<p>An error is a mistake made by the builder — in thought, in specification, in implementation, or in configuration. A failure is an observable deviation of the system from its expected behavior. The relationship between errors and failures is many-to-many. A single error can cause many failures. A single failure can be caused by many errors working together. Furthermore, an error may exist without any observable failure (latent error), and a failure may occur without any error (if the specification itself is wrong).</p>
+<p>This distinction matters because debugging can proceed from either direction. Forward debugging starts from a known error and traces its consequences. Backward debugging starts from a known failure and traces its causes. The builder needs both approaches and must know which to apply in which situation.</p>
+</section>
+<section id="debugging" class="level3" data-number="13.3.4">
+<h3 data-number="13.3.4" class="anchored" data-anchor-id="debugging"><span class="header-section-number">13.3.4</span> Debugging</h3>
+<p>Debugging is the systematic activity of identifying the cause of a failure. It is not a random process of making changes and observing results. Debugging is a form of scientific inquiry: the builder forms a hypothesis about the cause, designs an experiment that will confirm or refute that hypothesis, executes the experiment, and interprets the result. Each cycle should reduce the space of possible causes.</p>
+<p>The discipline of debugging is the discipline of hypothesis-driven investigation. The builder who changes code without a hypothesis is guessing. The builder who changes code with a hypothesis but without an experimental design is gambling. The builder who changes code with a hypothesis and a test that will confirm or refute it is debugging.</p>
+</section>
+<section id="verification" class="level3" data-number="13.3.5">
+<h3 data-number="13.3.5" class="anchored" data-anchor-id="verification"><span class="header-section-number">13.3.5</span> Verification</h3>
+<p>Verification is the activity of determining whether a system satisfies its specification. Verification can be performed through testing, through formal analysis, through review, or through a combination of methods. The key distinction is that verification has a defined standard: the specification. A system either satisfies the specification or it does not. Verification produces a binary result, but the confidence in that result depends on the thoroughness of the methods used.</p>
+</section>
+<section id="regression" class="level3" data-number="13.3.6">
+<h3 data-number="13.3.6" class="anchored" data-anchor-id="regression"><span class="header-section-number">13.3.6</span> Regression</h3>
+<p>A regression is a failure that occurs in a system that previously passed the same test. Regressions are the natural consequence of change. When a builder modifies a system to fix a bug or add a feature, there is always a risk that the modification breaks something that was working. Regression testing — rerunning previously passing tests — is the primary defense.</p>
+<p>But not every regression is caused by the most recent change. A regression may be caused by an environmental change (a new library version, a different operating system, a change in input data) or by a change in a dependency that the builder did not control. The builder must distinguish between regressions caused by their own changes and regressions caused by external changes. The debugging approach differs.</p>
+</section>
+<section id="edge-case" class="level3" data-number="13.3.7">
+<h3 data-number="13.3.7" class="anchored" data-anchor-id="edge-case"><span class="header-section-number">13.3.7</span> Edge Case</h3>
+<p>An edge case is a situation that occurs at the boundary of the system’s expected operating range. Edge cases are important because they are where assumptions break down. A system may work perfectly for all typical inputs and fail catastrophically for an input that is slightly outside the expected range. Edge cases are not rare in practice; they are rare in testing because builders tend to test the common paths. Discovering an edge case in production is expensive. Discovering it during testing is cheap. The builder must actively seek edge cases rather than waiting for them to appear.</p>
+</section>
+</section>
+<section id="building-language-vocabulary" class="level2" data-number="13.4">
+<h2 data-number="13.4" class="anchored" data-anchor-id="building-language-vocabulary"><span class="header-section-number">13.4</span> Building Language Vocabulary</h2>
+<ul>
+<li><strong>Test</strong>: A controlled procedure that produces a pass or fail result relative to an expected outcome.</li>
+<li><strong>Bug</strong>: A flaw in the system that causes incorrect behavior relative to the specification.</li>
+<li><strong>Error</strong>: A mistake made by the builder that may or may not produce a failure.</li>
+<li><strong>Failure</strong>: An observable deviation of the system from its expected behavior.</li>
+<li><strong>Debugging</strong>: The systematic, hypothesis-driven investigation of the cause of a failure.</li>
+<li><strong>Verification</strong>: The determination of whether a system satisfies its specification.</li>
+<li><strong>Regression</strong>: A failure that occurs in a system that previously passed the same test.</li>
+<li><strong>Edge Case</strong>: A situation at the boundary of the system’s expected operating range.</li>
+</ul>
+</section>
+<section id="sentence-patterns" class="level2" data-number="13.5">
+<h2 data-number="13.5" class="anchored" data-anchor-id="sentence-patterns"><span class="header-section-number">13.5</span> Sentence Patterns</h2>
+<ul>
+<li>“The test for this component is: given precondition X, when action Y is performed, the system should produce outcome Z.”</li>
+<li>“The specification states that the system should do X. The system does Y instead. This is a bug.”</li>
+<li>“My hypothesis for this failure is: … I will test this hypothesis by …”</li>
+<li>“This regression was caused by a change in the environment, not by a change in the code, because …”</li>
+<li>“The edge case here is when the input is empty. The system is not specified to handle this.”</li>
+<li>“This test passes, but it does not verify the specification because …”</li>
+<li>“The error occurred in the design phase. The failure manifests in production.”</li>
+<li>“I have enough evidence to declare this verification complete because …”</li>
+</ul>
+</section>
+<section id="distinctions" class="level2" data-number="13.6">
+<h2 data-number="13.6" class="anchored" data-anchor-id="distinctions"><span class="header-section-number">13.6</span> Distinctions</h2>
+<section id="test-vs.-verification" class="level3" data-number="13.6.1">
+<h3 data-number="13.6.1" class="anchored" data-anchor-id="test-vs.-verification"><span class="header-section-number">13.6.1</span> Test vs.&nbsp;Verification</h3>
+<p>A test is a method. Verification is a judgment. A single test provides evidence for or against a verification claim, but no single test is sufficient for verification. Verification requires a body of evidence sufficient to establish that the system satisfies the specification. The builder must decide how much evidence is enough. That decision is itself a design judgment, not a mechanical one.</p>
+</section>
+<section id="error-vs.-failure" class="level3" data-number="13.6.2">
+<h3 data-number="13.6.2" class="anchored" data-anchor-id="error-vs.-failure"><span class="header-section-number">13.6.2</span> Error vs.&nbsp;Failure</h3>
+<p>An error is a cause. A failure is a symptom. The two may be widely separated in space and time. An error in the design of a database schema may cause a failure months later, in a completely different part of the system, under specific load conditions. The builder who does not distinguish between errors and failures will fix symptoms without addressing causes. The builder who traces every failure to its root error creates lasting systemic improvement.</p>
+</section>
+<section id="bug-vs.-design-flaw" class="level3" data-number="13.6.3">
+<h3 data-number="13.6.3" class="anchored" data-anchor-id="bug-vs.-design-flaw"><span class="header-section-number">13.6.3</span> Bug vs.&nbsp;Design Flaw</h3>
+<p>A bug is a deviation from the specification. A design flaw is a deficiency in the specification itself. When the system does what it was asked to do but the result is unusable, the problem is not a bug — it is a design flaw. Fixing a design flaw requires revisiting the specification, not changing the code. The builder who treats design flaws as bugs makes the system more faithful to a flawed specification.</p>
+</section>
+<section id="debugging-vs.-guessing" class="level3" data-number="13.6.4">
+<h3 data-number="13.6.4" class="anchored" data-anchor-id="debugging-vs.-guessing"><span class="header-section-number">13.6.4</span> Debugging vs.&nbsp;Guessing</h3>
+<p>Debugging is hypothesis-driven. Guessing is change-driven. The guesser makes a change and observes whether the failure disappears. If it does, the guesser assumes the cause was found. But the change may have only masked the symptom, or it may have introduced a new bug. The debugger, by contrast, predicts what will happen before making a change. If the prediction is confirmed, the hypothesis is supported. If it is refuted, the hypothesis is discarded and a new one is formed. Debugging produces knowledge. Guessing produces only changes.</p>
+</section>
+<section id="regression-vs.-new-bug" class="level3" data-number="13.6.5">
+<h3 data-number="13.6.5" class="anchored" data-anchor-id="regression-vs.-new-bug"><span class="header-section-number">13.6.5</span> Regression vs.&nbsp;New Bug</h3>
+<p>A regression is a failure in functionality that previously worked. A new bug is a failure in functionality that never worked correctly. The distinction matters because the debugging strategy differs. For a regression, the builder can compare the current behavior with the previous behavior and look for what changed. For a new bug, there is no baseline to compare against. The builder must reason from the specification alone.</p>
+</section>
+<section id="edge-case-vs.-normal-case" class="level3" data-number="13.6.6">
+<h3 data-number="13.6.6" class="anchored" data-anchor-id="edge-case-vs.-normal-case"><span class="header-section-number">13.6.6</span> Edge Case vs.&nbsp;Normal Case</h3>
+<p>A normal case is within the expected operating range. An edge case is at the boundary. The distinction is important because testing effort should be proportional to risk. Normal cases are exercised frequently and are therefore less likely to harbor hidden bugs. Edge cases are exercised rarely and are therefore more likely to fail in production. The builder should allocate testing effort inversely to frequency: the rarer the case, the more important it is to test explicitly.</p>
+</section>
+</section>
+<section id="diagnostic-questions" class="level2" data-number="13.7">
+<h2 data-number="13.7" class="anchored" data-anchor-id="diagnostic-questions"><span class="header-section-number">13.7</span> Diagnostic Questions</h2>
+<ul>
+<li>What specification is this test verifying, and is the specification correct?</li>
+<li>Does my test suite cover the normal cases, the edge cases, and the failure modes?</li>
+<li>When a test fails, do I have a hypothesis before I make a change?</li>
+<li>Can I trace this failure back to a specific error in design, implementation, or configuration?</li>
+<li>Is this problem a bug (deviation from spec) or a design flaw (deficiency in the spec)?</li>
+<li>Am I debugging or am I guessing? How would I know the difference?</li>
+<li>Was this functionality working before? If so, what changed?</li>
+<li>What edge cases am I not testing, and why?</li>
+</ul>
+</section>
+<section id="concrete-examples" class="level2" data-number="13.8">
+<h2 data-number="13.8" class="anchored" data-anchor-id="concrete-examples"><span class="header-section-number">13.8</span> Concrete Examples</h2>
+<section id="ai-engineering" class="level3" data-number="13.8.1">
+<h3 data-number="13.8.1" class="anchored" data-anchor-id="ai-engineering"><span class="header-section-number">13.8.1</span> AI Engineering</h3>
+<p>An AI model returns correct results for 95% of test inputs and incorrect results for 5%. The builder tests and the model passes most tests. But the failures are not random: they occur for inputs containing specific terminology not present in the training data. The builder verifies that the model satisfies its accuracy specification (testing passes) but the failure occurs because the specification did not account for out-of-domain inputs (design flaw). The fix is not to retrain the model but to revise the specification to define the domain boundary and add input validation that detects out-of-domain queries.</p>
+</section>
+<section id="cli-agent-development" class="level3" data-number="13.8.2">
+<h3 data-number="13.8.2" class="anchored" data-anchor-id="cli-agent-development"><span class="header-section-number">13.8.2</span> CLI Agent Development</h3>
+<p>A CLI agent crashes when given a certain flag combination. The builder debugs by forming a hypothesis: the argument parser does not handle mutually exclusive flags. The experiment: write a minimal test case with the conflicting flags and observe the crash. The hypothesis is confirmed. The fix is to add validation logic that detects the conflict and produces a helpful error message. The builder then adds a regression test to prevent this failure from recurring.</p>
+</section>
+<section id="software-tools-and-api-services" class="level3" data-number="13.8.3">
+<h3 data-number="13.8.3" class="anchored" data-anchor-id="software-tools-and-api-services"><span class="header-section-number">13.8.3</span> Software Tools and API Services</h3>
+<p>An API endpoint that previously returned correct results starts returning 500 errors after a deployment. The builder checks for regressions: the endpoint was working before, so something changed. The debugging proceeds by comparing the deployed code with the previous version. The change is identified: a library was upgraded, and the new version returns different types for certain values. The fix is to update the adapter code that handles the library’s output. A regression test is added that exercises the specific data path that triggered the failure.</p>
+</section>
+<section id="book-writing" class="level3" data-number="13.8.4">
+<h3 data-number="13.8.4" class="anchored" data-anchor-id="book-writing"><span class="header-section-number">13.8.4</span> Book Writing</h3>
+<p>An author discovers that a figure referenced in chapter 8 does not exist in the figures directory. This is a failure (the book cannot be compiled). The error is in the task decomposition: the figure was assigned but never created. The debugging traces the failure from the compilation error through the missing file reference to the incomplete task. The verification is that the book compiles without errors. The edge case is that the build process should check all figure references before attempting a full compilation, not just report the error when it reaches the missing file.</p>
+</section>
+<section id="blueprint-architecture" class="level3" data-number="13.8.5">
+<h3 data-number="13.8.5" class="anchored" data-anchor-id="blueprint-architecture"><span class="header-section-number">13.8.5</span> Blueprint Architecture</h3>
+<p>A blueprint system generates code scaffolds that compile but fail at runtime. The tests pass (the generated code compiles), but the verification fails (the system does not satisfy its behavioral specification). The debugging traces the failure to a mismatch between the generated component’s interface and the hand-written component’s expectations. The error is in the blueprint’s interface definition. The fix is to update the blueprint specification, regenerate the scaffold, and retest.</p>
+</section>
+</section>
+<section id="chapter-integration" class="level2" data-number="13.9">
+<h2 data-number="13.9" class="anchored" data-anchor-id="chapter-integration"><span class="header-section-number">13.9</span> Chapter Integration</h2>
+<p>This chapter has established the framework for knowing whether a system works: testing produces evidence, debugging produces understanding, and verification produces judgment. Chapter 13 shifts focus from verification to delivery. Even a system that has been thoroughly tested, debugged, and verified is not yet delivered. Delivery is the act of making the system available to its intended users — as an artifact, as a release, as a package that can be obtained, installed, and operated. Testing and verification establish that the system is worth delivering. Delivery establishes that the system can actually be used.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch11.html" class="pagination-link" aria-label="Chapter 11 — Implementation, Integration, and Dependency">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 11 — Implementation, Integration, and Dependency</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch13.html" class="pagination-link" aria-label="Chapter 13 — Artifact, Release, and Delivery">
+        <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Chapter 13 — Artifact, Release, and Delivery</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>2&nbsp; Chapter 1 — Idea, Intent, and Buildable Object – Building Language</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch02.html" rel="next">
+<link href="./intro.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-5ccb035bea26c1e21f80f44cf7c27909.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch01.html">Part I — Building Orientation</a></li><li class="breadcrumb-item"><a href="./ch01.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Chapter 1 — Idea, Intent, and Buildable Object</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Building Language</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Building Orientation</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch01.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Chapter 1 — Idea, Intent, and Buildable Object</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Chapter 2 — Problem, User, and Use Case</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Chapter 3 — Requirement, Constraint, and Success Criteria</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Specification Language</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Chapter 4 — From Vague Idea to Clear Spec</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Chapter 5 — Scope, Version, and Non-Goals</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chapter 6 — Acceptance Criteria and Definition of Done</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Design Language</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 7 — Components, Interfaces, and Responsibilities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 8 — Workflow, State, and Data Flow</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 9 — Architecture, Trade-Off, and Design Rationale</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Execution and Verification Language</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 10 — Task Decomposition and Build Plan</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 11 — Implementation, Integration, and Dependency</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 12 — Testing, Debugging, and Verification</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Delivery and Use Language</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Chapter 13 — Artifact, Release, and Delivery</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Chapter 14 — Usability, Documentation, and Handoff</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Chapter 15 — Operation, Observability, and Reliability</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI — Evolutionary Building System</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 16 — Feedback, Refactor, and Improvement</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Chapter 17 — Roadmap, Scaling, and Project Evolution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Chapter 18 — The Building Loop</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Conclusion</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix A — Core Vocabulary of Building Language</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix B — Diagnostic Question Bank</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix C — Sentence Pattern Library</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix D — The Building Loop Template</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#opening-thesis" id="toc-opening-thesis" class="nav-link active" data-scroll-target="#opening-thesis"><span class="header-section-number">2.1</span> Opening Thesis</a></li>
+  <li><a href="#core-problem" id="toc-core-problem" class="nav-link" data-scroll-target="#core-problem"><span class="header-section-number">2.2</span> Core Problem</a></li>
+  <li><a href="#conceptual-framework" id="toc-conceptual-framework" class="nav-link" data-scroll-target="#conceptual-framework"><span class="header-section-number">2.3</span> Conceptual Framework</a>
+  <ul class="collapse">
+  <li><a href="#idea" id="toc-idea" class="nav-link" data-scroll-target="#idea"><span class="header-section-number">2.3.1</span> Idea</a></li>
+  <li><a href="#intent" id="toc-intent" class="nav-link" data-scroll-target="#intent"><span class="header-section-number">2.3.2</span> Intent</a></li>
+  <li><a href="#buildable-object" id="toc-buildable-object" class="nav-link" data-scroll-target="#buildable-object"><span class="header-section-number">2.3.3</span> Buildable Object</a></li>
+  <li><a href="#artifact-system-product-project" id="toc-artifact-system-product-project" class="nav-link" data-scroll-target="#artifact-system-product-project"><span class="header-section-number">2.3.4</span> Artifact, System, Product, Project</a></li>
+  <li><a href="#goal-vs.-artifact" id="toc-goal-vs.-artifact" class="nav-link" data-scroll-target="#goal-vs.-artifact"><span class="header-section-number">2.3.5</span> Goal vs.&nbsp;Artifact</a></li>
+  <li><a href="#thinking-about-building-vs.-defining-what-will-be-built" id="toc-thinking-about-building-vs.-defining-what-will-be-built" class="nav-link" data-scroll-target="#thinking-about-building-vs.-defining-what-will-be-built"><span class="header-section-number">2.3.6</span> Thinking About Building vs.&nbsp;Defining What Will Be Built</a></li>
+  </ul></li>
+  <li><a href="#building-language-vocabulary" id="toc-building-language-vocabulary" class="nav-link" data-scroll-target="#building-language-vocabulary"><span class="header-section-number">2.4</span> Building Language Vocabulary</a></li>
+  <li><a href="#sentence-patterns" id="toc-sentence-patterns" class="nav-link" data-scroll-target="#sentence-patterns"><span class="header-section-number">2.5</span> Sentence Patterns</a></li>
+  <li><a href="#diagnostic-questions" id="toc-diagnostic-questions" class="nav-link" data-scroll-target="#diagnostic-questions"><span class="header-section-number">2.6</span> Diagnostic Questions</a></li>
+  <li><a href="#concrete-examples" id="toc-concrete-examples" class="nav-link" data-scroll-target="#concrete-examples"><span class="header-section-number">2.7</span> Concrete Examples</a>
+  <ul class="collapse">
+  <li><a href="#example-1-the-cli-agent" id="toc-example-1-the-cli-agent" class="nav-link" data-scroll-target="#example-1-the-cli-agent"><span class="header-section-number">2.7.1</span> Example 1: The CLI Agent</a></li>
+  <li><a href="#example-2-the-api-service" id="toc-example-2-the-api-service" class="nav-link" data-scroll-target="#example-2-the-api-service"><span class="header-section-number">2.7.2</span> Example 2: The API Service</a></li>
+  <li><a href="#example-3-the-book-chapter" id="toc-example-3-the-book-chapter" class="nav-link" data-scroll-target="#example-3-the-book-chapter"><span class="header-section-number">2.7.3</span> Example 3: The Book Chapter</a></li>
+  </ul></li>
+  <li><a href="#chapter-integration" id="toc-chapter-integration" class="nav-link" data-scroll-target="#chapter-integration"><span class="header-section-number">2.8</span> Chapter Integration</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch01.html">Part I — Building Orientation</a></li><li class="breadcrumb-item"><a href="./ch01.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Chapter 1 — Idea, Intent, and Buildable Object</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Chapter 1 — Idea, Intent, and Buildable Object</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<blockquote class="blockquote">
+<p>A vague idea cannot be built. It must first become a buildable object.</p>
+</blockquote>
+<section id="opening-thesis" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="opening-thesis"><span class="header-section-number">2.1</span> Opening Thesis</h2>
+<p>Every act of building begins with an idea. But an idea, left in its native form, is not a beginning. It is a provocation. It contains energy but not structure, direction but not substance. The distance between an idea and a working system is not traversed by enthusiasm or persistence alone. It is traversed by translation — the disciplined conversion of what lives in the mind into something that can be constructed in the world.</p>
+<p>This chapter establishes the first and most consequential operation in the building language: the transformation of idea into buildable object. Before any tool is chosen, before any line is written, before any architecture is drawn, the builder must know what they are building. Not what they are building toward. Not what they hope to achieve. What they are building. The distinction is everything.</p>
+</section>
+<section id="core-problem" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="core-problem"><span class="header-section-number">2.2</span> Core Problem</h2>
+<p>The most common failure in building is not technical. It occurs before a single implementation decision is made. It occurs when a builder mistakes an idea for a plan.</p>
+<p>An idea is boundless. It can expand to fill any container the mind provides. It can coexist with its opposite. It can remain beautiful and unexamined. An idea like “I want an AI tool” can sustain months of conversation, debate, and preparation without ever becoming something buildable. The energy of the idea is real. But energy without form produces motion without progress.</p>
+<p>Builders who operate from ideas alone exhibit a characteristic pattern: they plan indefinitely, reorganize their thinking frequently, collect tools and frameworks without using them, and begin implementation repeatedly without finishing. They are not lazy. They are trapped in the idea layer, unable to descend into the construction layer where ambiguity must be resolved.</p>
+<p>The underlying cause is a failure of translation. The building language provides the vocabulary and structure for this translation. But the builder must first recognize that the work of building begins not with coding, not with designing, but with naming — with making the idea explicit enough that it can be examined, questioned, and eventually built.</p>
+</section>
+<section id="conceptual-framework" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="conceptual-framework"><span class="header-section-number">2.3</span> Conceptual Framework</h2>
+<p>The transformation from idea to working system passes through four distinct states: idea, intent, buildable object, and artifact. These are not steps in a linear process. They are stages of increasing determinacy, each requiring a specific act of translation.</p>
+<section id="idea" class="level3" data-number="2.3.1">
+<h3 data-number="2.3.1" class="anchored" data-anchor-id="idea"><span class="header-section-number">2.3.1</span> Idea</h3>
+<p>An idea is a possibility held in mind. It has no fixed form, no necessary boundaries, no internal consistency. It is generative by nature — it produces other ideas, associations, and feelings. The idea is the raw material of building. It is valuable. But it is not yet a building material.</p>
+<p>An idea cannot be executed. It can only be explored. The builder who attempts to execute an idea directly will find that the idea shifts under the weight of each decision. Requirements mutate. Scope expands. The original spark becomes unrecognizable not through refinement but through drift.</p>
+<p>The proper treatment of an idea is not execution but interrogation. What specifically would exist in the world if this idea were realized? Who would interact with it? What would it do? What would it not do? These questions begin the translation.</p>
+</section>
+<section id="intent" class="level3" data-number="2.3.2">
+<h3 data-number="2.3.2" class="anchored" data-anchor-id="intent"><span class="header-section-number">2.3.2</span> Intent</h3>
+<p>Intent is idea plus direction. It carries a stated aim — a general outcome the builder wishes to produce. “I want to build a tool that helps developers manage their AI model configurations” is an intent. It is more specific than “I want an AI tool,” but it remains a statement of direction rather than a definition of outcome.</p>
+<p>Intent is necessary because it orients the builder. It answers the question “toward what end?” But intent does not answer the question “what exactly will exist?” Two builders with the same intent will produce different systems. Intent constrains the space of possibilities without fixing a point within it.</p>
+<p>The act of moving from intent to buildable object requires the builder to make choices that intent alone cannot determine. What is the scope? What is the minimum viable expression? What is excluded? Intent provides the horizon. The buildable object provides the destination.</p>
+</section>
+<section id="buildable-object" class="level3" data-number="2.3.3">
+<h3 data-number="2.3.3" class="anchored" data-anchor-id="buildable-object"><span class="header-section-number">2.3.3</span> Buildable Object</h3>
+<p>A buildable object is a description of something that could be built, stated with sufficient precision that a competent builder could construct it without requiring additional conceptual decisions. It is not a specification — that comes later. It is a definition of what the thing is, in its essential nature.</p>
+<p>A buildable object has four properties:</p>
+<ol type="1">
+<li><p><strong>Identity.</strong> It can be named and distinguished from other things. Its boundaries are clear.</p></li>
+<li><p><strong>Structure.</strong> It has parts, and the relationship between parts is describable. It is not a monolithic lump of intention.</p></li>
+<li><p><strong>Behavior.</strong> It does something, or enables something to be done. Its observable effects can be stated.</p></li>
+<li><p><strong>Boundary.</strong> It has limits. There are things it explicitly is not, does not do, and does not include.</p></li>
+</ol>
+<p>A buildable object is not a prototype. It is not an implementation. It is a definition. It lives in language, not in code. But it is the kind of definition from which code — or any other constructed artifact — can be produced.</p>
+</section>
+<section id="artifact-system-product-project" class="level3" data-number="2.3.4">
+<h3 data-number="2.3.4" class="anchored" data-anchor-id="artifact-system-product-project"><span class="header-section-number">2.3.4</span> Artifact, System, Product, Project</h3>
+<p>These four terms describe different kinds of buildable objects, distinguished by their relationship to users, time, and context.</p>
+<p>An <strong>artifact</strong> is any constructed thing. It is the most general category. A configuration file, a shell script, a library, a deployment pipeline — all are artifacts. The builder who thinks in artifacts thinks in terms of the things they produce. This is useful for execution but insufficient for orientation. Artifacts answer what but not why.</p>
+<p>A <strong>system</strong> is an artifact that coordinates multiple parts to produce behavior that no single part produces alone. Systems have emergent properties. They require the builder to think about interaction, not just construction. A CLI tool is a system. A microservice is a system. A build pipeline is a system. The move from artifact-thinking to system-thinking marks a significant maturation in building practice.</p>
+<p>A <strong>product</strong> is a system that serves a user. The distinction matters because serving a user introduces constraints that system-thinking alone does not. Products must be learnable, reliable, and coherent from the user’s perspective. A system can be correct internally and useless externally. A product must be correct in both dimensions. When the builder shifts from “does this work” to “does this serve,” they have entered the product mindset.</p>
+<p>A <strong>project</strong> is a time-bounded effort to produce an artifact, system, or product. Projects introduce the dimension of completion. Not everything worth building is worth running indefinitely. Some buildable objects are best understood as projects — they have a beginning, a middle, and an end. Recognizing when a buildable object is a project prevents the builder from treating temporary structures as permanent obligations.</p>
+</section>
+<section id="goal-vs.-artifact" class="level3" data-number="2.3.5">
+<h3 data-number="2.3.5" class="anchored" data-anchor-id="goal-vs.-artifact"><span class="header-section-number">2.3.5</span> Goal vs.&nbsp;Artifact</h3>
+<p>A goal is a state of affairs the builder wishes to bring about. An artifact is the thing the builder produces. The confusion between these two is a primary source of building failure.</p>
+<p>“I want to reduce the time developers spend on model configuration” is a goal. “A CLI tool that generates configuration files from natural language descriptions” is an artifact. The goal justifies the artifact. The artifact is what gets built. Building the artifact does not guarantee achieving the goal — but without the artifact, the goal remains aspirational.</p>
+<p>The discipline of building requires the builder to distinguish, for every buildable object, between the goal that motivates it and the artifact that realizes it. This distinction prevents the builder from treating the artifact as an end in itself (building something that works but serves nothing) or treating the goal as a substitute for the artifact (wanting something to happen without building anything).</p>
+</section>
+<section id="thinking-about-building-vs.-defining-what-will-be-built" class="level3" data-number="2.3.6">
+<h3 data-number="2.3.6" class="anchored" data-anchor-id="thinking-about-building-vs.-defining-what-will-be-built"><span class="header-section-number">2.3.6</span> Thinking About Building vs.&nbsp;Defining What Will Be Built</h3>
+<p>This is the most foundational distinction in the building language. Thinking about building is open-ended, generative, and uncommitted. Defining what will be built is specific, bounded, and committed.</p>
+<p>Most builders spend too much time in the first mode and not enough in the second. They think about architecture without defining the system. They discuss requirements without specifying constraints. They evaluate tools without fixing the build target.</p>
+<p>The shift from thinking to defining is not a loss of creativity. It is the act of making creativity constructive. The builder who cannot stop thinking and start defining will never produce anything that outlasts their attention.</p>
+</section>
+</section>
+<section id="building-language-vocabulary" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="building-language-vocabulary"><span class="header-section-number">2.4</span> Building Language Vocabulary</h2>
+<p><strong>Idea.</strong> A possibility held in mind. Generative but unformed. The raw material of building. Cannot be executed directly.</p>
+<p><strong>Intent.</strong> Idea plus direction. A stated aim or general outcome. Orients the builder but does not define the thing to be built.</p>
+<p><strong>Buildable Object.</strong> A description of something that could be built, with identity, structure, behavior, and boundary. The output of the first translation.</p>
+<p><strong>Artifact.</strong> Any constructed thing. The most general category of buildable object.</p>
+<p><strong>System.</strong> An artifact with coordinated parts producing emergent behavior.</p>
+<p><strong>Product.</strong> A system that serves a user, introducing constraints of learnability, reliability, and coherence.</p>
+<p><strong>Project.</strong> A time-bounded effort to produce an artifact, system, or product.</p>
+<p><strong>Goal.</strong> A desired state of affairs that motivates building.</p>
+<p>These terms are not interchangeable. Using them with precision forces the builder to recognize what kind of thing they are building, and therefore what kind of thinking is required.</p>
+</section>
+<section id="sentence-patterns" class="level2" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="sentence-patterns"><span class="header-section-number">2.5</span> Sentence Patterns</h2>
+<p>The building language includes sentence templates that guide the builder through the translation from idea to buildable object. These are not rigid formulas. They are patterns that enforce the necessary distinctions.</p>
+<p><strong>Idea statement pattern:</strong> &gt; “I have an idea about [domain/outcome].” Used to acknowledge that the current state is generative and pre-buildable.</p>
+<p><strong>Intent declaration pattern:</strong> &gt; “I intend to build [kind of thing] that [general purpose].” Used to establish direction without claiming precision.</p>
+<p><strong>Buildable object definition pattern:</strong> &gt; “I will build [name of thing]. It is a [artifact/system/product/project]. It consists of [parts]. It does [behavior]. It does not [excluded behavior].” Used to commit to a definition.</p>
+<p><strong>Goal-artifact separation pattern:</strong> &gt; “The goal is [desired outcome]. The buildable object is [thing to build]. Building the object may or may not achieve the goal.” Used to prevent conflation.</p>
+<p><strong>Boundary declaration pattern:</strong> &gt; “This buildable object explicitly excludes [what it does not do], [whom it does not serve], and [what it does not replace].” Used to prevent scope creep.</p>
+</section>
+<section id="diagnostic-questions" class="level2" data-number="2.6">
+<h2 data-number="2.6" class="anchored" data-anchor-id="diagnostic-questions"><span class="header-section-number">2.6</span> Diagnostic Questions</h2>
+<p>The following questions help the builder inspect whether they have successfully translated an idea into a buildable object.</p>
+<ol type="1">
+<li><p>Can I state, in one sentence, what I am building? If the sentence changes each time I say it, I am still in the idea layer.</p></li>
+<li><p>Can I name the kind of thing this is — artifact, system, product, or project? If I cannot, I have not defined its nature.</p></li>
+<li><p>Can I describe its parts and how they relate? If its internal structure is unclear, I cannot build it systematically.</p></li>
+<li><p>Can I state what it does and does not do? If I can only state what it does, its boundary is undefined.</p></li>
+<li><p>Can I distinguish between the goal that motivates this build and the artifact I am producing? If they are the same sentence, I am conflating purpose with outcome.</p></li>
+<li><p>Would a competent builder in my domain be able to construct this from my description alone? If not, my description contains gaps that implementation will expose.</p></li>
+<li><p>Have I identified which parts of my current thinking are exploration and which are definition? If I cannot separate them, I am building on shifting ground.</p></li>
+</ol>
+</section>
+<section id="concrete-examples" class="level2" data-number="2.7">
+<h2 data-number="2.7" class="anchored" data-anchor-id="concrete-examples"><span class="header-section-number">2.7</span> Concrete Examples</h2>
+<section id="example-1-the-cli-agent" class="level3" data-number="2.7.1">
+<h3 data-number="2.7.1" class="anchored" data-anchor-id="example-1-the-cli-agent"><span class="header-section-number">2.7.1</span> Example 1: The CLI Agent</h3>
+<p><strong>Idea:</strong> “I want an AI tool that helps me with development tasks.”</p>
+<p><strong>Intent:</strong> “I want to build a CLI agent that can perform development operations using AI models.”</p>
+<p><strong>Buildable object:</strong> “I will build a CLI agent. It is a system and potentially a product. It consists of a command parser, a model router (supporting local Ollama models and cloud APIs), a tool execution engine, a logging subsystem, and a git integration module. It reads user commands from the terminal, routes them to an appropriate model, executes requested tools (file read, code generation, shell commands), logs every step, and optionally saves a git snapshot of changes. It does not execute arbitrary shell commands without user confirmation. It does not manage project dependencies. It does not replace the user’s editor or IDE.”</p>
+<p>Note the specificity. The buildable object definition does not answer every design question, but it answers the essential ones: what it is, what it contains, what it does, what it does not do. A builder reading this definition would know where to start, what to build, and what to exclude.</p>
+</section>
+<section id="example-2-the-api-service" class="level3" data-number="2.7.2">
+<h3 data-number="2.7.2" class="anchored" data-anchor-id="example-2-the-api-service"><span class="header-section-number">2.7.2</span> Example 2: The API Service</h3>
+<p><strong>Idea:</strong> “I want to make it easier for teams to share API documentation.”</p>
+<p><strong>Intent:</strong> “I want to build a service where teams can publish and discover internal API documentation.”</p>
+<p><strong>Buildable object:</strong> “I will build an API documentation registry. It is a product (a web service with paying customers). It consists of a document submission API, a search index, a rendering engine, an authentication layer, and an analytics dashboard. It accepts OpenAPI specifications via API call, renders them as searchable documentation pages, supports versioning, and provides usage analytics to document owners. It does not generate API specifications. It does not host APIs. It does not support real-time collaboration.”</p>
+</section>
+<section id="example-3-the-book-chapter" class="level3" data-number="2.7.3">
+<h3 data-number="2.7.3" class="anchored" data-anchor-id="example-3-the-book-chapter"><span class="header-section-number">2.7.3</span> Example 3: The Book Chapter</h3>
+<p><strong>Idea:</strong> “I want to write about how people should think about building things.”</p>
+<p><strong>Intent:</strong> “I want to write a chapter that defines the foundational concepts for disciplined building.”</p>
+<p><strong>Buildable object:</strong> “I will write a chapter titled ‘Idea, Intent, and Buildable Object.’ It is an artifact (a chapter in a book). It consists of an opening thesis, core problem analysis, conceptual framework, vocabulary definitions, sentence patterns, diagnostic questions, examples, and integration. It defines the concepts of idea, intent, buildable object, artifact, system, product, and project. It distinguishes between thinking about building and defining what will be built. It does not cover requirements or specifications. It does not discuss implementation techniques.”</p>
+<p>A chapter is a buildable object. Treating it as such — defining its parts, boundaries, and behavior — is what distinguishes professional writing from inspired rambling.</p>
+</section>
+</section>
+<section id="chapter-integration" class="level2" data-number="2.8">
+<h2 data-number="2.8" class="anchored" data-anchor-id="chapter-integration"><span class="header-section-number">2.8</span> Chapter Integration</h2>
+<p>This chapter establishes the first operation of the building loop: translating idea into buildable object. The output of this operation is a definition — a thing to be built, with identity, structure, behavior, and boundary.</p>
+<p>Chapter 2 takes this buildable object and grounds it in the context of use. A buildable object does not exist in isolation. It exists for someone, in some situation, to solve some problem. The concepts of user, problem, and use case are the next layer of precision. The builder who can define what they are building but cannot say who needs it or why is still building in the abstract.</p>
+<p>The sequence is deliberate: first define the thing, then ground it in use, then constrain it with requirements. This is the architectural logic of Part I. Each chapter adds a layer of determinacy. By the end of Chapter 3, the builder will have moved from vague idea to fully bounded build target — ready for the specification work of Part II.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./intro.html" class="pagination-link" aria-label="Introduction">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch02.html" class="pagination-link" aria-label="Chapter 2 — Problem, User, and Use Case">
+        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Chapter 2 — Problem, User, and Use Case</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

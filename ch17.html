@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>18&nbsp; Chapter 17 — Roadmap, Scaling, and Project Evolution – Building Language</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch18.html" rel="next">
+<link href="./ch16.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-5ccb035bea26c1e21f80f44cf7c27909.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch16.html">Part VI — Evolutionary Building System</a></li><li class="breadcrumb-item"><a href="./ch17.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Chapter 17 — Roadmap, Scaling, and Project Evolution</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Building Language</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Building Orientation</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Chapter 1 — Idea, Intent, and Buildable Object</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Chapter 2 — Problem, User, and Use Case</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Chapter 3 — Requirement, Constraint, and Success Criteria</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Specification Language</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Chapter 4 — From Vague Idea to Clear Spec</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Chapter 5 — Scope, Version, and Non-Goals</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chapter 6 — Acceptance Criteria and Definition of Done</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Design Language</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 7 — Components, Interfaces, and Responsibilities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 8 — Workflow, State, and Data Flow</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 9 — Architecture, Trade-Off, and Design Rationale</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Execution and Verification Language</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 10 — Task Decomposition and Build Plan</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 11 — Implementation, Integration, and Dependency</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 12 — Testing, Debugging, and Verification</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Delivery and Use Language</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Chapter 13 — Artifact, Release, and Delivery</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Chapter 14 — Usability, Documentation, and Handoff</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Chapter 15 — Operation, Observability, and Reliability</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI — Evolutionary Building System</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 16 — Feedback, Refactor, and Improvement</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch17.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Chapter 17 — Roadmap, Scaling, and Project Evolution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Chapter 18 — The Building Loop</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Conclusion</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix A — Core Vocabulary of Building Language</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix B — Diagnostic Question Bank</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix C — Sentence Pattern Library</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix D — The Building Loop Template</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#opening-thesis" id="toc-opening-thesis" class="nav-link active" data-scroll-target="#opening-thesis"><span class="header-section-number">18.1</span> Opening Thesis</a></li>
+  <li><a href="#core-problem" id="toc-core-problem" class="nav-link" data-scroll-target="#core-problem"><span class="header-section-number">18.2</span> Core Problem</a></li>
+  <li><a href="#conceptual-framework" id="toc-conceptual-framework" class="nav-link" data-scroll-target="#conceptual-framework"><span class="header-section-number">18.3</span> Conceptual Framework</a>
+  <ul class="collapse">
+  <li><a href="#prototype" id="toc-prototype" class="nav-link" data-scroll-target="#prototype"><span class="header-section-number">18.3.1</span> Prototype</a></li>
+  <li><a href="#mvp" id="toc-mvp" class="nav-link" data-scroll-target="#mvp"><span class="header-section-number">18.3.2</span> MVP</a></li>
+  <li><a href="#v1-v2-vn" id="toc-v1-v2-vn" class="nav-link" data-scroll-target="#v1-v2-vn"><span class="header-section-number">18.3.3</span> v1, v2, vN</a></li>
+  <li><a href="#roadmap" id="toc-roadmap" class="nav-link" data-scroll-target="#roadmap"><span class="header-section-number">18.3.4</span> Roadmap</a></li>
+  <li><a href="#extension" id="toc-extension" class="nav-link" data-scroll-target="#extension"><span class="header-section-number">18.3.5</span> Extension</a></li>
+  <li><a href="#scaling" id="toc-scaling" class="nav-link" data-scroll-target="#scaling"><span class="header-section-number">18.3.6</span> Scaling</a></li>
+  <li><a href="#rewrite" id="toc-rewrite" class="nav-link" data-scroll-target="#rewrite"><span class="header-section-number">18.3.7</span> Rewrite</a></li>
+  <li><a href="#platform" id="toc-platform" class="nav-link" data-scroll-target="#platform"><span class="header-section-number">18.3.8</span> Platform</a></li>
+  <li><a href="#ecosystem" id="toc-ecosystem" class="nav-link" data-scroll-target="#ecosystem"><span class="header-section-number">18.3.9</span> Ecosystem</a></li>
+  <li><a href="#building-language-vocabulary" id="toc-building-language-vocabulary" class="nav-link" data-scroll-target="#building-language-vocabulary"><span class="header-section-number">18.3.10</span> Building Language Vocabulary</a></li>
+  <li><a href="#distinctions" id="toc-distinctions" class="nav-link" data-scroll-target="#distinctions"><span class="header-section-number">18.3.11</span> Distinctions</a></li>
+  </ul></li>
+  <li><a href="#sentence-patterns" id="toc-sentence-patterns" class="nav-link" data-scroll-target="#sentence-patterns"><span class="header-section-number">18.4</span> Sentence Patterns</a></li>
+  <li><a href="#diagnostic-questions" id="toc-diagnostic-questions" class="nav-link" data-scroll-target="#diagnostic-questions"><span class="header-section-number">18.5</span> Diagnostic Questions</a></li>
+  <li><a href="#concrete-examples" id="toc-concrete-examples" class="nav-link" data-scroll-target="#concrete-examples"><span class="header-section-number">18.6</span> Concrete Examples</a>
+  <ul class="collapse">
+  <li><a href="#ai-engineering-from-prototype-to-platform" id="toc-ai-engineering-from-prototype-to-platform" class="nav-link" data-scroll-target="#ai-engineering-from-prototype-to-platform"><span class="header-section-number">18.6.1</span> AI Engineering: From Prototype to Platform</a></li>
+  <li><a href="#cli-agent-scaling-decision" id="toc-cli-agent-scaling-decision" class="nav-link" data-scroll-target="#cli-agent-scaling-decision"><span class="header-section-number">18.6.2</span> CLI Agent: Scaling Decision</a></li>
+  <li><a href="#software-tool-avoiding-the-rewrite-trap" id="toc-software-tool-avoiding-the-rewrite-trap" class="nav-link" data-scroll-target="#software-tool-avoiding-the-rewrite-trap"><span class="header-section-number">18.6.3</span> Software Tool: Avoiding the Rewrite Trap</a></li>
+  <li><a href="#book-writing-roadmap-for-a-multi-volume-work" id="toc-book-writing-roadmap-for-a-multi-volume-work" class="nav-link" data-scroll-target="#book-writing-roadmap-for-a-multi-volume-work"><span class="header-section-number">18.6.4</span> Book Writing: Roadmap for a Multi-Volume Work</a></li>
+  <li><a href="#personal-infrastructure-ecosystem-cultivation" id="toc-personal-infrastructure-ecosystem-cultivation" class="nav-link" data-scroll-target="#personal-infrastructure-ecosystem-cultivation"><span class="header-section-number">18.6.5</span> Personal Infrastructure: Ecosystem Cultivation</a></li>
+  </ul></li>
+  <li><a href="#chapter-integration" id="toc-chapter-integration" class="nav-link" data-scroll-target="#chapter-integration"><span class="header-section-number">18.7</span> Chapter Integration</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch16.html">Part VI — Evolutionary Building System</a></li><li class="breadcrumb-item"><a href="./ch17.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Chapter 17 — Roadmap, Scaling, and Project Evolution</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Chapter 17 — Roadmap, Scaling, and Project Evolution</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="opening-thesis" class="level2" data-number="18.1">
+<h2 data-number="18.1" class="anchored" data-anchor-id="opening-thesis"><span class="header-section-number">18.1</span> Opening Thesis</h2>
+<p>A single build can produce a working system. But a working system is not yet an evolving project. The transition from system to project—from a single artifact to a trajectory of versions, extensions, and adaptations—requires a language for project evolution. A project evolves through prototypes, minimum viable products, versioned releases, strategic extensions, deliberate scaling decisions, occasional rewrites, platform transitions, and ecosystem formation. Without a language for this evolution, the builder cannot distinguish growth from bloat, maturity from stagnation, or strategy from drift.</p>
+<p>A project without a roadmap is not an evolving system; it is a sequence of unrelated changes. A project with a roadmap but no feedback mechanism is not a responsive system; it is a predetermined path that ignores reality. The mature builder navigates between these failures, using roadmap, scaling, and evolution as coordinated practices that guide the project from first prototype to durable ecosystem.</p>
+</section>
+<section id="core-problem" class="level2" data-number="18.2">
+<h2 data-number="18.2" class="anchored" data-anchor-id="core-problem"><span class="header-section-number">18.2</span> Core Problem</h2>
+<p>The most common failure of project evolution is premature elaboration. A builder finishes a prototype and immediately begins adding features without strategic direction. Every user request is implemented. Every idea is pursued. The system grows outward in all directions, accumulating capabilities without coherence. What began as a focused tool becomes an unfocused platform that does many things poorly.</p>
+<p>The opposite failure is premature rigidity. A builder creates a roadmap before the first version is built and refuses to deviate from it. The roadmap was based on assumptions that are no longer valid, but the builder treats it as a contract rather than a hypothesis. The system becomes increasingly irrelevant as reality diverges from the plan.</p>
+<p>A third failure is the inability to distinguish scaling from bloating. A system that serves five users needs different architecture than a system that serves five thousand. But many builders apply scaling techniques prematurely, adding distributed infrastructure, caching layers, and microservices before the system has a single production user. This is not scaling; it is over-engineering disguised as preparation.</p>
+<p>A fourth failure is the rewrite trap. The builder decides that the current system is too messy to improve and begins a complete rewrite. The rewrite consumes months or years. During that time, no improvements reach users. The rewritten system often lacks the hard-won knowledge embedded in the original. The rewrite fails, or succeeds only to reveal that the real problems were not technical but conceptual.</p>
+<p>Finally, builders fail to recognize when a tool has the potential to become a platform or an ecosystem. They continue adding features one by one, never creating the interfaces, APIs, and extension points that would allow others to build on their work. The system remains a single tool with a fixed feature set, when it could have become an extensible infrastructure for a domain of work.</p>
+</section>
+<section id="conceptual-framework" class="level2" data-number="18.3">
+<h2 data-number="18.3" class="anchored" data-anchor-id="conceptual-framework"><span class="header-section-number">18.3</span> Conceptual Framework</h2>
+<p>Project evolution operates at multiple scales. The smallest scale is the improvement cycle described in Chapter 16: feedback, issue, improvement, refactor. The next scale is the version cycle: prototype, MVP, v1, v2, and beyond. The largest scale is the project trajectory: roadmap, scaling, platform, and ecosystem.</p>
+<section id="prototype" class="level3" data-number="18.3.1">
+<h3 data-number="18.3.1" class="anchored" data-anchor-id="prototype"><span class="header-section-number">18.3.1</span> Prototype</h3>
+<p>A prototype is an exploratory artifact built to test a hypothesis, learn about a domain, or demonstrate a possibility. A prototype is not a product. It is a question rendered in code, design, or hardware. The prototype answers: Can this be built? Does this approach work? Do users respond to this concept? The prototype is evaluated on what it teaches, not on what it delivers.</p>
+</section>
+<section id="mvp" class="level3" data-number="18.3.2">
+<h3 data-number="18.3.2" class="anchored" data-anchor-id="mvp"><span class="header-section-number">18.3.2</span> MVP</h3>
+<p>A minimum viable product is the smallest version of the system that can be delivered to real users and provide measurable value. The MVP is not the prototype. The prototype tests feasibility; the MVP tests viability. The MVP answers: Will users use this? Does it solve a real problem? Is there a sustainable interaction pattern? The MVP is the first version that closes the building loop: it is specified, designed, built, tested, delivered, used, and observed.</p>
+</section>
+<section id="v1-v2-vn" class="level3" data-number="18.3.3">
+<h3 data-number="18.3.3" class="anchored" data-anchor-id="v1-v2-vn"><span class="header-section-number">18.3.3</span> v1, v2, vN</h3>
+<p>Version numbers are not arbitrary labels. Each version is a bounded, planned release that changes the system along some dimension: new capability, improved quality, expanded scope, or changed architecture. A version has a clear boundary: what is included, what is excluded, what has changed since the last version, and what is deferred to the next version. Versioning is the discipline of making evolution discrete, inspectable, and accountable.</p>
+</section>
+<section id="roadmap" class="level3" data-number="18.3.4">
+<h3 data-number="18.3.4" class="anchored" data-anchor-id="roadmap"><span class="header-section-number">18.3.4</span> Roadmap</h3>
+<p>A roadmap is a strategic plan for the evolution of the system over time. A roadmap is not a wish list. It is not a feature list. A roadmap is a sequence of hypotheses about what the system should become, ordered by priority and informed by feedback. Each item on the roadmap is a candidate for the next version. The roadmap is revised as feedback accumulates.</p>
+<p>A well-structured roadmap has three horizons. Horizon 1 is the next version: well-understood, resourced, and imminent. Horizon 2 is the medium-term direction: understood in outline, but details will be filled in as feedback from Horizon 1 arrives. Horizon 3 is the long-term vision: a direction, not a plan, that guides strategic decisions without constraining them.</p>
+</section>
+<section id="extension" class="level3" data-number="18.3.5">
+<h3 data-number="18.3.5" class="anchored" data-anchor-id="extension"><span class="header-section-number">18.3.5</span> Extension</h3>
+<p>An extension is an addition to the system that expands its capability without changing its core architecture. Extensions come in two forms: planned extensions, which were anticipated in the original design and are enabled by extension points; and emergent extensions, which arise from user feedback or new opportunities.</p>
+</section>
+<section id="scaling" class="level3" data-number="18.3.6">
+<h3 data-number="18.3.6" class="anchored" data-anchor-id="scaling"><span class="header-section-number">18.3.6</span> Scaling</h3>
+<p>Scaling is the adaptation of the system to handle increased load, more users, larger data volumes, or broader usage patterns. Scaling is not merely adding resources. Scaling often requires architectural changes: moving from a monolithic to a modular design, adding caching, introducing asynchronous processing, or decomposing into services. Scaling is legitimate only when driven by measured demand.</p>
+</section>
+<section id="rewrite" class="level3" data-number="18.3.7">
+<h3 data-number="18.3.7" class="anchored" data-anchor-id="rewrite"><span class="header-section-number">18.3.7</span> Rewrite</h3>
+<p>A rewrite is the complete reimplementation of the system from scratch. Rewrites are high-risk, expensive, and rarely successful. They discard not only the code but also the knowledge embedded in the code: the edge cases handled, the bugs fixed, the integrations tested. A rewrite is justified only when the current architecture cannot be refactored to meet the system’s needs, and when the cost of rewriting is less than the cost of maintaining the current system through its planned lifespan.</p>
+</section>
+<section id="platform" class="level3" data-number="18.3.8">
+<h3 data-number="18.3.8" class="anchored" data-anchor-id="platform"><span class="header-section-number">18.3.8</span> Platform</h3>
+<p>A platform is a system that enables others to build on top of it. A platform provides interfaces, APIs, extension mechanisms, and guarantees of stability. The transition from tool to platform is a fundamental shift. It requires the builder to think in terms of enabling others, not just delivering features.</p>
+</section>
+<section id="ecosystem" class="level3" data-number="18.3.9">
+<h3 data-number="18.3.9" class="anchored" data-anchor-id="ecosystem"><span class="header-section-number">18.3.9</span> Ecosystem</h3>
+<p>An ecosystem is a collection of tools, platforms, integrations, and communities that form around a core system. An ecosystem is not planned; it is cultivated. It emerges when the platform is stable, the interfaces are clean, the documentation is sufficient, and the value of building on the platform exceeds the cost of building independently.</p>
+</section>
+<section id="building-language-vocabulary" class="level3" data-number="18.3.10">
+<h3 data-number="18.3.10" class="anchored" data-anchor-id="building-language-vocabulary"><span class="header-section-number">18.3.10</span> Building Language Vocabulary</h3>
+<p><strong>Prototype.</strong> An exploratory artifact built to test a hypothesis. The builder evaluates the prototype on what it teaches. The prototype is discarded or rebuilt once its lessons are learned.</p>
+<p><strong>MVP.</strong> The smallest version that delivers measurable value to real users. The MVP is the first version that closes the full building loop. The builder prioritizes learning from the MVP over adding features.</p>
+<p><strong>Version.</strong> A bounded, planned release with a clear boundary. Each version has a spec, a scope, a set of changes, and a verification.</p>
+<p><strong>Roadmap.</strong> A strategic sequence of hypotheses about the system’s evolution, ordered by priority and informed by feedback. The roadmap is revised with each version cycle.</p>
+<p><strong>Extension.</strong> A capability addition that does not change the core architecture. Extensions are enabled by extension points designed into the system.</p>
+<p><strong>Scaling.</strong> The adaptation of the system to handle increased load or broader use. Scaling is driven by measurement, not by anticipation.</p>
+<p><strong>Rewrite.</strong> The complete reimplementation of the system. The builder treats rewrites as a last resort, undertaken only when refactoring is insufficient.</p>
+<p><strong>Platform.</strong> A system that enables others to build on it. Platform design requires stability, clean interfaces, and a commitment to backward compatibility.</p>
+<p><strong>Ecosystem.</strong> The network of tools, integrations, and communities around a platform. Ecosystems are cultivated, not engineered.</p>
+</section>
+<section id="distinctions" class="level3" data-number="18.3.11">
+<h3 data-number="18.3.11" class="anchored" data-anchor-id="distinctions"><span class="header-section-number">18.3.11</span> Distinctions</h3>
+<p><strong>Prototype vs.&nbsp;Product.</strong> A prototype answers a question. A product delivers ongoing value. The builder does not confuse the two. A prototype is successful if it teaches something; a product is successful if it is used, maintained, and evolved.</p>
+<p><strong>MVP vs.&nbsp;Full System.</strong> The MVP is not a subset of the full system; it is a hypothesis about the minimum viable value. The full system may look very different from the MVP because the MVP’s feedback changes the builder’s understanding.</p>
+<p><strong>Roadmap vs.&nbsp;Wish List.</strong> A roadmap is a strategic plan with priorities, dependencies, and revision points. A wish list is an unordered collection of desires. The builder maintains a roadmap; they keep a separate wish list for ideas that are not yet evaluated.</p>
+<p><strong>Extension vs.&nbsp;Complexity.</strong> An extension adds capability without adding architectural complexity. Complexity is what accumulates when extensions are added without extension points, refactoring, or architectural discipline. The builder measures complexity and manages it actively.</p>
+<p><strong>Scaling vs.&nbsp;Bloating.</strong> Scaling adds capacity where it is needed. Bloating adds capacity everywhere. Scaling is driven by measurement; bloating is driven by anticipation. The builder scales only what measurements reveal as bottlenecks.</p>
+<p><strong>Rewrite vs.&nbsp;Refactor.</strong> A rewrite discards existing structure and reimplements behavior. A refactor preserves behavior and transforms structure. The builder prefers refactoring. When a rewrite is unavoidable, they treat it as a new project with its own full building cycle.</p>
+<p><strong>Platform vs.&nbsp;Tool.</strong> A tool performs a task. A platform enables others to perform tasks. The transition from tool to platform is a fundamental shift in design philosophy, requiring stability, interfaces, and documentation.</p>
+<p><strong>Ecosystem vs.&nbsp;Feature Set.</strong> A feature set is what the system does. An ecosystem is what the system enables others to do. The builder grows an ecosystem by making the platform more capable and more accessible, not by adding more built-in features.</p>
+</section>
+</section>
+<section id="sentence-patterns" class="level2" data-number="18.4">
+<h2 data-number="18.4" class="anchored" data-anchor-id="sentence-patterns"><span class="header-section-number">18.4</span> Sentence Patterns</h2>
+<p>The builder can use the following language templates to structure their project evolution.</p>
+<p><em>This prototype tests the hypothesis that [hypothesis]. It will be evaluated on [learning criteria].</em></p>
+<p><em>The MVP delivers [minimal valuable capability] to [initial users]. It does not include [deferred capabilities].</em></p>
+<p><em>Version [number] includes [scope]. It does not include [non-goals]. The next version is expected to focus on [direction].</em></p>
+<p><em>The roadmap horizon for the next release is [scope]. The medium-term direction is [strategic theme]. The long-term vision is [aspirational direction].</em></p>
+<p><em>This extension adds [capability] without changing the core architecture because [architecture supports it].</em></p>
+<p><em>We are scaling [component] because measurements indicate [bottleneck]. We will measure the impact of scaling by [metric].</em></p>
+<p><em>A rewrite is not justified at this point. We will refactor [component] to address [specific issue].</em></p>
+<p><em>This system is a tool for [task]. We are considering whether to evolve it into a platform by exposing [interface/API] to enable [others to build on it].</em></p>
+<p><em>The ecosystem around this system currently includes [integrations]. We are cultivating it by [actions: documentation, SDK, community support].</em></p>
+</section>
+<section id="diagnostic-questions" class="level2" data-number="18.5">
+<h2 data-number="18.5" class="anchored" data-anchor-id="diagnostic-questions"><span class="header-section-number">18.5</span> Diagnostic Questions</h2>
+<p>The builder should ask these questions to inspect the health of their project evolution.</p>
+<p>Is this system a prototype or a product? Am I treating it appropriately for its stage?</p>
+<p>Does this system have an MVP that has delivered value to real users? What did we learn from it?</p>
+<p>What version is this system currently on? What is the boundary of this version? What is planned for the next version?</p>
+<p>Does this project have a roadmap? Is the roadmap updated based on feedback? Or is it treated as a fixed plan?</p>
+<p>What extensions have been added recently? Did they increase complexity? Is the architecture still coherent?</p>
+<p>Why are we scaling? Is scaling driven by measured demand or by anticipation? What is the measured bottleneck?</p>
+<p>Is a rewrite being considered? Why? Is refactoring a viable alternative? What knowledge would be lost in a rewrite?</p>
+<p>Is this system a tool or a platform? If it is a platform, are the interfaces stable? Is there documentation for builders?</p>
+<p>Is there an ecosystem around this system? If not, does it make sense to cultivate one? If so, what is the health of the ecosystem?</p>
+<p>What is the ratio of improvement work to new feature work? Is the balance right for the system’s current stage?</p>
+</section>
+<section id="concrete-examples" class="level2" data-number="18.6">
+<h2 data-number="18.6" class="anchored" data-anchor-id="concrete-examples"><span class="header-section-number">18.6</span> Concrete Examples</h2>
+<section id="ai-engineering-from-prototype-to-platform" class="level3" data-number="18.6.1">
+<h3 data-number="18.6.1" class="anchored" data-anchor-id="ai-engineering-from-prototype-to-platform"><span class="header-section-number">18.6.1</span> AI Engineering: From Prototype to Platform</h3>
+<p>An engineer builds a prototype of a CLI agent that can call an LLM, execute a tool, and log the result. The prototype is a single Python script. It tests the hypothesis that an LLM can be reliably integrated into a command-line workflow.</p>
+<p>The prototype succeeds: the approach works. The engineer rebuilds it as a structured Python project with modules, configuration, error handling, and tests. This is the MVP: a tool that a colleague can install and use. The colleague uses it for two weeks and provides feedback. The feedback reveals that the most valuable capability is not the model calling but the execution logging and replay.</p>
+<p>Based on this feedback, version 2 focuses on improving the logging system, adding a replay command, and supporting multiple output formats. Version 3 adds a plugin system for custom tools, transforming the tool into a platform. Now other developers can write their own tool plugins without modifying the core. An ecosystem begins to form: shared tool repositories, community-maintained adapters, and a small but engaged user base.</p>
+</section>
+<section id="cli-agent-scaling-decision" class="level3" data-number="18.6.2">
+<h3 data-number="18.6.2" class="anchored" data-anchor-id="cli-agent-scaling-decision"><span class="header-section-number">18.6.2</span> CLI Agent: Scaling Decision</h3>
+<p>A CLI tool for task automation is used by a team of ten. It works well. The team grows to fifty. The tool begins to show latency under concurrent use. The builder measures the bottleneck: the task execution log is stored in a local JSON file that requires file-locking for concurrent access.</p>
+<p>The builder considers two solutions: (1) replace the file-based log with a database, or (2) implement a queue system for task execution. The builder chooses the database replacement because measurements show that the file locking is the primary bottleneck, and a database solves the problem without changing the execution model. This is scaling driven by measurement.</p>
+<p>Six months later, the team grows to two hundred. New measurements show that the database is now the bottleneck for read-heavy operations like search and filtering. The builder adds an index and a caching layer. Again, the scaling is driven by measurement.</p>
+</section>
+<section id="software-tool-avoiding-the-rewrite-trap" class="level3" data-number="18.6.3">
+<h3 data-number="18.6.3" class="anchored" data-anchor-id="software-tool-avoiding-the-rewrite-trap"><span class="header-section-number">18.6.3</span> Software Tool: Avoiding the Rewrite Trap</h3>
+<p>A documentation tool has accumulated several years of features. The codebase is messy. The original architecture no longer matches the current feature set. A new developer joins the team and proposes a complete rewrite in a modern framework.</p>
+<p>The experienced builder declines the rewrite. Instead, they identify the most painful parts of the codebase and refactor them one at a time. They add integration tests to ensure behavior is preserved. Over six months, the codebase becomes cleaner and more maintainable without ever stopping feature delivery. The builder explains: “A rewrite would have taken a year, delivered nothing to users during that year, and very likely introduced new bugs that the old system had already solved. Incremental refactoring is slower in the short term but faster in the long term.”</p>
+</section>
+<section id="book-writing-roadmap-for-a-multi-volume-work" class="level3" data-number="18.6.4">
+<h3 data-number="18.6.4" class="anchored" data-anchor-id="book-writing-roadmap-for-a-multi-volume-work"><span class="header-section-number">18.6.4</span> Book Writing: Roadmap for a Multi-Volume Work</h3>
+<p>An author plans a series of three books on system design. They create a roadmap: Book 1 covers fundamentals, Book 2 covers advanced patterns, Book 3 covers case studies. Each book is a version of the overall project.</p>
+<p>The author publishes Book 1. Reader feedback reveals that the most appreciated chapters are the case studies, not the fundamentals. The author revises the roadmap: Book 2 will now include more case studies and shorter theoretical chapters. The roadmap is not abandoned; it is updated based on feedback.</p>
+</section>
+<section id="personal-infrastructure-ecosystem-cultivation" class="level3" data-number="18.6.5">
+<h3 data-number="18.6.5" class="anchored" data-anchor-id="personal-infrastructure-ecosystem-cultivation"><span class="header-section-number">18.6.5</span> Personal Infrastructure: Ecosystem Cultivation</h3>
+<p>A developer creates a personal project template system that includes CI/CD configuration, testing setup, and documentation scaffolding. They package it as a CLI tool and publish it. Other developers start using it and contributing templates.</p>
+<p>The developer adds an extension mechanism: users can create and share their own templates via a registry. This transforms the tool from a personal productivity tool into a community platform. An ecosystem of shared templates emerges. The developer’s role shifts from feature builder to platform maintainer.</p>
+</section>
+</section>
+<section id="chapter-integration" class="level2" data-number="18.7">
+<h2 data-number="18.7" class="anchored" data-anchor-id="chapter-integration"><span class="header-section-number">18.7</span> Chapter Integration</h2>
+<p>This chapter has addressed the evolution of the project across versions, roadmaps, scaling decisions, and platform transitions. It builds directly on Chapter 16: feedback from the improvement cycle informs the roadmap. The improvement cycle handles tactical changes; the roadmap handles strategic direction. Both are necessary.</p>
+<p>This chapter also connects backward to the entire book. A prototype tests the buildable object formulation from Chapter 1. An MVP requires the spec, design, and verification languages from Parts II through IV. A platform requires the delivery and operation practices from Part V. Project evolution integrates all the preceding chapters into a coherent trajectory.</p>
+<p>The next and final chapter, Chapter 18, presents the complete building loop. It synthesizes all eighteen chapters into a single conceptual architecture. The roadmap is one way the loop extends across time. Scaling is one way the loop adapts to changing context. Platform and ecosystem formation are ways the loop expands beyond the original builder. Chapter 18 will show how all these patterns fit together into a unified model of building.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch16.html" class="pagination-link" aria-label="Chapter 16 — Feedback, Refactor, and Improvement">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 16 — Feedback, Refactor, and Improvement</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch18.html" class="pagination-link" aria-label="Chapter 18 — The Building Loop">
+        <span class="nav-page-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Chapter 18 — The Building Loop</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

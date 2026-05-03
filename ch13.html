@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>14&nbsp; Chapter 13 — Artifact, Release, and Delivery – Building Language</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch14.html" rel="next">
+<link href="./ch12.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-5ccb035bea26c1e21f80f44cf7c27909.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch13.html">Part V — Delivery and Use Language</a></li><li class="breadcrumb-item"><a href="./ch13.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Chapter 13 — Artifact, Release, and Delivery</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Building Language</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Building Orientation</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Chapter 1 — Idea, Intent, and Buildable Object</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Chapter 2 — Problem, User, and Use Case</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Chapter 3 — Requirement, Constraint, and Success Criteria</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Specification Language</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Chapter 4 — From Vague Idea to Clear Spec</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Chapter 5 — Scope, Version, and Non-Goals</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chapter 6 — Acceptance Criteria and Definition of Done</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Design Language</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 7 — Components, Interfaces, and Responsibilities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 8 — Workflow, State, and Data Flow</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 9 — Architecture, Trade-Off, and Design Rationale</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Execution and Verification Language</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 10 — Task Decomposition and Build Plan</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 11 — Implementation, Integration, and Dependency</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 12 — Testing, Debugging, and Verification</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Delivery and Use Language</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch13.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Chapter 13 — Artifact, Release, and Delivery</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Chapter 14 — Usability, Documentation, and Handoff</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Chapter 15 — Operation, Observability, and Reliability</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI — Evolutionary Building System</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 16 — Feedback, Refactor, and Improvement</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Chapter 17 — Roadmap, Scaling, and Project Evolution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Chapter 18 — The Building Loop</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Conclusion</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix A — Core Vocabulary of Building Language</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix B — Diagnostic Question Bank</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix C — Sentence Pattern Library</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix D — The Building Loop Template</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#opening-thesis" id="toc-opening-thesis" class="nav-link active" data-scroll-target="#opening-thesis"><span class="header-section-number">14.1</span> Opening Thesis</a></li>
+  <li><a href="#core-problem" id="toc-core-problem" class="nav-link" data-scroll-target="#core-problem"><span class="header-section-number">14.2</span> Core Problem</a></li>
+  <li><a href="#conceptual-framework" id="toc-conceptual-framework" class="nav-link" data-scroll-target="#conceptual-framework"><span class="header-section-number">14.3</span> Conceptual Framework</a>
+  <ul class="collapse">
+  <li><a href="#artifact" id="toc-artifact" class="nav-link" data-scroll-target="#artifact"><span class="header-section-number">14.3.1</span> Artifact</a></li>
+  <li><a href="#release" id="toc-release" class="nav-link" data-scroll-target="#release"><span class="header-section-number">14.3.2</span> Release</a></li>
+  <li><a href="#delivery" id="toc-delivery" class="nav-link" data-scroll-target="#delivery"><span class="header-section-number">14.3.3</span> Delivery</a></li>
+  <li><a href="#package" id="toc-package" class="nav-link" data-scroll-target="#package"><span class="header-section-number">14.3.4</span> Package</a></li>
+  <li><a href="#version" id="toc-version" class="nav-link" data-scroll-target="#version"><span class="header-section-number">14.3.5</span> Version</a></li>
+  <li><a href="#distribution" id="toc-distribution" class="nav-link" data-scroll-target="#distribution"><span class="header-section-number">14.3.6</span> Distribution</a></li>
+  <li><a href="#installation" id="toc-installation" class="nav-link" data-scroll-target="#installation"><span class="header-section-number">14.3.7</span> Installation</a></li>
+  </ul></li>
+  <li><a href="#building-language-vocabulary" id="toc-building-language-vocabulary" class="nav-link" data-scroll-target="#building-language-vocabulary"><span class="header-section-number">14.4</span> Building Language Vocabulary</a></li>
+  <li><a href="#sentence-patterns" id="toc-sentence-patterns" class="nav-link" data-scroll-target="#sentence-patterns"><span class="header-section-number">14.5</span> Sentence Patterns</a></li>
+  <li><a href="#distinctions" id="toc-distinctions" class="nav-link" data-scroll-target="#distinctions"><span class="header-section-number">14.6</span> Distinctions</a>
+  <ul class="collapse">
+  <li><a href="#artifact-vs.-source-code" id="toc-artifact-vs.-source-code" class="nav-link" data-scroll-target="#artifact-vs.-source-code"><span class="header-section-number">14.6.1</span> Artifact vs.&nbsp;Source Code</a></li>
+  <li><a href="#release-vs.-commit" id="toc-release-vs.-commit" class="nav-link" data-scroll-target="#release-vs.-commit"><span class="header-section-number">14.6.2</span> Release vs.&nbsp;Commit</a></li>
+  <li><a href="#delivery-vs.-completion" id="toc-delivery-vs.-completion" class="nav-link" data-scroll-target="#delivery-vs.-completion"><span class="header-section-number">14.6.3</span> Delivery vs.&nbsp;Completion</a></li>
+  <li><a href="#package-vs.-project-folder" id="toc-package-vs.-project-folder" class="nav-link" data-scroll-target="#package-vs.-project-folder"><span class="header-section-number">14.6.4</span> Package vs.&nbsp;Project Folder</a></li>
+  <li><a href="#distribution-vs.-existence" id="toc-distribution-vs.-existence" class="nav-link" data-scroll-target="#distribution-vs.-existence"><span class="header-section-number">14.6.5</span> Distribution vs.&nbsp;Existence</a></li>
+  <li><a href="#installation-vs.-usage" id="toc-installation-vs.-usage" class="nav-link" data-scroll-target="#installation-vs.-usage"><span class="header-section-number">14.6.6</span> Installation vs.&nbsp;Usage</a></li>
+  </ul></li>
+  <li><a href="#possible-artifacts" id="toc-possible-artifacts" class="nav-link" data-scroll-target="#possible-artifacts"><span class="header-section-number">14.7</span> Possible Artifacts</a></li>
+  <li><a href="#diagnostic-questions" id="toc-diagnostic-questions" class="nav-link" data-scroll-target="#diagnostic-questions"><span class="header-section-number">14.8</span> Diagnostic Questions</a></li>
+  <li><a href="#concrete-examples" id="toc-concrete-examples" class="nav-link" data-scroll-target="#concrete-examples"><span class="header-section-number">14.9</span> Concrete Examples</a>
+  <ul class="collapse">
+  <li><a href="#cli-tool-delivery" id="toc-cli-tool-delivery" class="nav-link" data-scroll-target="#cli-tool-delivery"><span class="header-section-number">14.9.1</span> CLI Tool Delivery</a></li>
+  <li><a href="#api-service-delivery" id="toc-api-service-delivery" class="nav-link" data-scroll-target="#api-service-delivery"><span class="header-section-number">14.9.2</span> API Service Delivery</a></li>
+  <li><a href="#package-delivery" id="toc-package-delivery" class="nav-link" data-scroll-target="#package-delivery"><span class="header-section-number">14.9.3</span> Package Delivery</a></li>
+  <li><a href="#book-chapter-delivery" id="toc-book-chapter-delivery" class="nav-link" data-scroll-target="#book-chapter-delivery"><span class="header-section-number">14.9.4</span> Book Chapter Delivery</a></li>
+  <li><a href="#blueprint-delivery" id="toc-blueprint-delivery" class="nav-link" data-scroll-target="#blueprint-delivery"><span class="header-section-number">14.9.5</span> Blueprint Delivery</a></li>
+  </ul></li>
+  <li><a href="#chapter-integration" id="toc-chapter-integration" class="nav-link" data-scroll-target="#chapter-integration"><span class="header-section-number">14.10</span> Chapter Integration</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch13.html">Part V — Delivery and Use Language</a></li><li class="breadcrumb-item"><a href="./ch13.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Chapter 13 — Artifact, Release, and Delivery</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Chapter 13 — Artifact, Release, and Delivery</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="opening-thesis" class="level2" data-number="14.1">
+<h2 data-number="14.1" class="anchored" data-anchor-id="opening-thesis"><span class="header-section-number">14.1</span> Opening Thesis</h2>
+<p>Code existing is not delivery. Delivery means someone can obtain it, run it, and use it for a purpose. A system that exists only on the builder’s machine, in the builder’s branch, in the builder’s session, is not yet delivered. It is a private construction. Delivery transforms private construction into public utility. It is the boundary between building for oneself and building for others. The discipline of delivery is the discipline of completion — not of the system, but of the act of making it available.</p>
+</section>
+<section id="core-problem" class="level2" data-number="14.2">
+<h2 data-number="14.2" class="anchored" data-anchor-id="core-problem"><span class="header-section-number">14.2</span> Core Problem</h2>
+<p>Builders consistently underestimate the distance between a working system and a delivered one. A system that runs perfectly in the development environment fails in deployment because dependencies are missing. A system that the builder can install in thirty seconds requires thirty minutes of configuration for a new user. A system that has been released a hundred times still has no automated release process. The gap between “it works” and “it is delivered” is filled with invisible work: packaging, versioning, distribution, installation, configuration, and documentation.</p>
+<p>This invisible work is often deferred because it is uninteresting to the builder. But deferred delivery work accumulates as technical debt of a specific kind — delivery debt. The longer delivery is deferred, the harder it becomes to deliver at all. The build plan that does not include delivery as an explicit milestone is a plan that treats delivery as an afterthought.</p>
+</section>
+<section id="conceptual-framework" class="level2" data-number="14.3">
+<h2 data-number="14.3" class="anchored" data-anchor-id="conceptual-framework"><span class="header-section-number">14.3</span> Conceptual Framework</h2>
+<section id="artifact" class="level3" data-number="14.3.1">
+<h3 data-number="14.3.1" class="anchored" data-anchor-id="artifact"><span class="header-section-number">14.3.1</span> Artifact</h3>
+<p>An artifact is the output of a build process that is ready for distribution. It is not the source code; it is the thing produced from the source code. For a software project, the artifact might be a compiled binary, a container image, a package archive, or a deployable directory. For a book, the artifact might be a PDF, an EPUB file, or a printed page. For a blueprint, the artifact might be a specification document or a scaffold template.</p>
+<p>The key property of an artifact is that it is self-contained: it includes everything needed for its intended use, within the constraints of its distribution mechanism. An artifact may have dependencies, but those dependencies are declared, not assumed. The consumer of an artifact should not need to reconstruct the build process to use the artifact.</p>
+</section>
+<section id="release" class="level3" data-number="14.3.2">
+<h3 data-number="14.3.2" class="anchored" data-anchor-id="release"><span class="header-section-number">14.3.2</span> Release</h3>
+<p>A release is a named, versioned, published artifact. A release has an identifier (the version number), a scope (what changed since the previous release), and a status (stable, beta, deprecated). A release is the atomic unit of delivery. A system that has never been released has never been delivered.</p>
+<p>Releases serve two audiences: the builder and the consumer. For the builder, releases provide checkpoints that separate the past from the future. A release is a boundary: after it is published, the builder can make breaking changes without worrying about breaking existing users of the previous release. For the consumer, releases provide stability. A consumer who installs version 1.0.0 of a system knows what they are getting and can depend on it not changing until they explicitly upgrade.</p>
+</section>
+<section id="delivery" class="level3" data-number="14.3.3">
+<h3 data-number="14.3.3" class="anchored" data-anchor-id="delivery"><span class="header-section-number">14.3.3</span> Delivery</h3>
+<p>Delivery is the act of making a release available to its intended audience. Delivery is not complete when the artifact is built. Delivery is complete when the intended user can obtain and use the artifact with reasonable effort. The definition of “reasonable effort” depends on the audience and the context. For a developer tool, reasonable effort might be a single command. For an enterprise platform, reasonable effort might include documentation, training, and support.</p>
+</section>
+<section id="package" class="level3" data-number="14.3.4">
+<h3 data-number="14.3.4" class="anchored" data-anchor-id="package"><span class="header-section-number">14.3.4</span> Package</h3>
+<p>A package is a delivery format that bundles an artifact with metadata: name, version, dependencies, installation instructions, and sometimes digital signatures. Packages are the standard unit of delivery in most ecosystems. The package format defines a contract between the builder and the package manager, and between the package manager and the consumer.</p>
+</section>
+<section id="version" class="level3" data-number="14.3.5">
+<h3 data-number="14.3.5" class="anchored" data-anchor-id="version"><span class="header-section-number">14.3.5</span> Version</h3>
+<p>A version is a label that identifies a specific state of a system. Versions serve multiple purposes: they enable communication ( “this bug was fixed in version 2.1.0” ), they enable dependency management ( “this component requires version &gt;= 3.0.0” ), and they enable historical reasoning ( “this behavior changed between versions 1.4 and 2.0” ).</p>
+<p>A versioning scheme is a convention for assigning versions to releases. Semantic versioning (major.minor.patch) is the most widely adopted: major versions for breaking changes, minor versions for backward-compatible additions, patch versions for backward-compatible bug fixes. The discipline of versioning is the discipline of communicating the nature of a change to the consumer. A version number that does not convey semantic intent is just a number.</p>
+</section>
+<section id="distribution" class="level3" data-number="14.3.6">
+<h3 data-number="14.3.6" class="anchored" data-anchor-id="distribution"><span class="header-section-number">14.3.6</span> Distribution</h3>
+<p>Distribution is the mechanism by which artifacts reach consumers. Distribution may be centralized (a package registry, an app store, a book publisher) or decentralized (a download link, a git repository, a shared drive). The choice of distribution mechanism affects discoverability, trust, and update management. Centralized distribution provides a single source of truth but creates a dependency on the distributor. Decentralized distribution provides independence but places the burden of discovery and verification on the consumer.</p>
+</section>
+<section id="installation" class="level3" data-number="14.3.7">
+<h3 data-number="14.3.7" class="anchored" data-anchor-id="installation"><span class="header-section-number">14.3.7</span> Installation</h3>
+<p>Installation is the process by which a consumer places an artifact into their environment and makes it available for use. Installation may be as simple as copying a file or as complex as running a multi-step setup process. The builder’s goal should be to make installation as simple as possible — ideally a single operation that handles all dependencies, configurations, and initial setup automatically.</p>
+</section>
+</section>
+<section id="building-language-vocabulary" class="level2" data-number="14.4">
+<h2 data-number="14.4" class="anchored" data-anchor-id="building-language-vocabulary"><span class="header-section-number">14.4</span> Building Language Vocabulary</h2>
+<ul>
+<li><strong>Artifact</strong>: A build output ready for distribution.</li>
+<li><strong>Release</strong>: A named, versioned, published artifact.</li>
+<li><strong>Delivery</strong>: The act of making a release available to its intended audience.</li>
+<li><strong>Package</strong>: A delivery format bundling an artifact with metadata.</li>
+<li><strong>Version</strong>: A label identifying a specific state of a system.</li>
+<li><strong>Distribution</strong>: The mechanism by which artifacts reach consumers.</li>
+<li><strong>Installation</strong>: The process of placing an artifact into a consumer’s environment.</li>
+<li><strong>Delivery Debt</strong>: The accumulated cost of deferred delivery work.</li>
+</ul>
+</section>
+<section id="sentence-patterns" class="level2" data-number="14.5">
+<h2 data-number="14.5" class="anchored" data-anchor-id="sentence-patterns"><span class="header-section-number">14.5</span> Sentence Patterns</h2>
+<ul>
+<li>“The artifact for this build is produced by: …”</li>
+<li>“This is release version X.Y.Z. It includes the following changes: …”</li>
+<li>“Delivery is complete when the intended user can obtain and use the artifact with reasonable effort.”</li>
+<li>“The package for this system is available at: …”</li>
+<li>“This version number indicates a breaking change because the major version was incremented.”</li>
+<li>“Installation requires the following steps: …”</li>
+<li>“This distribution channel is appropriate for this audience because …”</li>
+<li>“The delivery milestone is reached when …”</li>
+</ul>
+</section>
+<section id="distinctions" class="level2" data-number="14.6">
+<h2 data-number="14.6" class="anchored" data-anchor-id="distinctions"><span class="header-section-number">14.6</span> Distinctions</h2>
+<section id="artifact-vs.-source-code" class="level3" data-number="14.6.1">
+<h3 data-number="14.6.1" class="anchored" data-anchor-id="artifact-vs.-source-code"><span class="header-section-number">14.6.1</span> Artifact vs.&nbsp;Source Code</h3>
+<p>Source code is what the builder works with. An artifact is what the consumer uses. Source code requires a build process to become useful. An artifact is useful as-is. The builder who ships source code instead of an artifact is asking the consumer to perform the build. This may be acceptable for developer tools in certain ecosystems, but it is not delivery in the full sense — it is delivery-with-conditions.</p>
+</section>
+<section id="release-vs.-commit" class="level3" data-number="14.6.2">
+<h3 data-number="14.6.2" class="anchored" data-anchor-id="release-vs.-commit"><span class="header-section-number">14.6.2</span> Release vs.&nbsp;Commit</h3>
+<p>A commit is a snapshot of the source code at a point in time. A release is a published artifact intended for consumption. Most commits are not releases. A release is a deliberate act of packaging and publication. The distinction matters because commits happen frequently and automatically; releases happen intentionally and infrequently. The consumer should never be expected to track commits to understand what is available for use.</p>
+</section>
+<section id="delivery-vs.-completion" class="level3" data-number="14.6.3">
+<h3 data-number="14.6.3" class="anchored" data-anchor-id="delivery-vs.-completion"><span class="header-section-number">14.6.3</span> Delivery vs.&nbsp;Completion</h3>
+<p>Delivery is the act of making the system available. Completion is the state of the system being finished. These are not the same. A system can be delivered before it is complete (beta releases, early access) and can be complete without being delivered (a finished project that sits on a private branch). Delivery is a decision about availability. Completion is a decision about readiness. The builder must make both decisions explicitly.</p>
+</section>
+<section id="package-vs.-project-folder" class="level3" data-number="14.6.4">
+<h3 data-number="14.6.4" class="anchored" data-anchor-id="package-vs.-project-folder"><span class="header-section-number">14.6.4</span> Package vs.&nbsp;Project Folder</h3>
+<p>A project folder is the workspace where the builder develops. It contains source code, build scripts, configuration files, and development artifacts. A package is a curated subset of the project folder, structured for consumption. The project folder is for the builder. The package is for the consumer. Shipping the project folder as a package exposes the consumer to the builder’s internal structure, dependencies, and conventions.</p>
+</section>
+<section id="distribution-vs.-existence" class="level3" data-number="14.6.5">
+<h3 data-number="14.6.5" class="anchored" data-anchor-id="distribution-vs.-existence"><span class="header-section-number">14.6.5</span> Distribution vs.&nbsp;Existence</h3>
+<p>A system exists when its source code is written. A system is distributed when an artifact has been placed in a location where consumers can obtain it. Existence is necessary for distribution, but it is not sufficient. Many systems exist that have never been distributed. The builder must actively choose to distribute — to publish, to upload, to announce.</p>
+</section>
+<section id="installation-vs.-usage" class="level3" data-number="14.6.6">
+<h3 data-number="14.6.6" class="anchored" data-anchor-id="installation-vs.-usage"><span class="header-section-number">14.6.6</span> Installation vs.&nbsp;Usage</h3>
+<p>Installation is the act of placing the system in the environment. Usage is the act of operating it. These are distinct phases with distinct requirements. Installation requires clear instructions, dependency resolution, and validation. Usage requires documentation, examples, and support. A system whose installation is flawless but whose usage is undocumented is not fully delivered. The delivery includes both the installation experience and the usage experience.</p>
+</section>
+</section>
+<section id="possible-artifacts" class="level2" data-number="14.7">
+<h2 data-number="14.7" class="anchored" data-anchor-id="possible-artifacts"><span class="header-section-number">14.7</span> Possible Artifacts</h2>
+<p>The concept of an artifact applies broadly across different kinds of building:</p>
+<ul>
+<li><strong>CLI Tool</strong>: A compiled binary or installable package.</li>
+<li><strong>API Service</strong>: A deployed endpoint with documented interface.</li>
+<li><strong>Documentation</strong>: A rendered website, PDF, or man page.</li>
+<li><strong>Notebook</strong>: A published Jupyter notebook or Quarto document.</li>
+<li><strong>Package</strong>: A library or framework published to a package registry.</li>
+<li><strong>Template</strong>: A project scaffold or boilerplate repository.</li>
+<li><strong>Blueprint</strong>: A specification document or generated code scaffold.</li>
+<li><strong>Spec Repository</strong>: A collection of specifications in a standardized format.</li>
+<li><strong>Book Chapter</strong>: A draft or published chapter in a compilation.</li>
+<li><strong>Model</strong>: A trained machine learning model in a serialized format.</li>
+<li><strong>Workflow</strong>: An automation script or pipeline definition.</li>
+</ul>
+<p>Each of these artifacts requires a different delivery mechanism, a different format, and a different set of expectations around installation and usage. The builder must choose the artifact type and delivery mechanism that matches the intended audience and use case.</p>
+</section>
+<section id="diagnostic-questions" class="level2" data-number="14.8">
+<h2 data-number="14.8" class="anchored" data-anchor-id="diagnostic-questions"><span class="header-section-number">14.8</span> Diagnostic Questions</h2>
+<ul>
+<li>Who is the intended consumer of this system, and what is their expectation of delivery?</li>
+<li>What is the artifact that the consumer will obtain?</li>
+<li>How is the artifact versioned, and does the version number communicate the nature of changes?</li>
+<li>What distribution channel will the consumer use to obtain the artifact?</li>
+<li>What steps are required for installation, and can any of them be automated?</li>
+<li>Is there a gap between “it works on my machine” and “it works for the consumer”?</li>
+<li>What delivery debt has accumulated, and what is the plan to address it?</li>
+<li>Is the delivery process automated, repeatable, and documented?</li>
+<li>How does the consumer know that a new release is available?</li>
+</ul>
+</section>
+<section id="concrete-examples" class="level2" data-number="14.9">
+<h2 data-number="14.9" class="anchored" data-anchor-id="concrete-examples"><span class="header-section-number">14.9</span> Concrete Examples</h2>
+<section id="cli-tool-delivery" class="level3" data-number="14.9.1">
+<h3 data-number="14.9.1" class="anchored" data-anchor-id="cli-tool-delivery"><span class="header-section-number">14.9.1</span> CLI Tool Delivery</h3>
+<p>A CLI tool is built from Go source code. The build process produces a single binary for each target operating system and architecture. Each binary is an artifact. The release process tags the commit with a version number, builds all target binaries, and uploads them to a GitHub release page. The distribution channel is the release page. Installation requires downloading the appropriate binary and placing it in the PATH. The delivery is complete when a user can download and run the tool with a single command.</p>
+</section>
+<section id="api-service-delivery" class="level3" data-number="14.9.2">
+<h3 data-number="14.9.2" class="anchored" data-anchor-id="api-service-delivery"><span class="header-section-number">14.9.2</span> API Service Delivery</h3>
+<p>An API service is built as a container image. The artifact is the image. The release process tags the image with a version number and pushes it to a container registry. The distribution channel is the registry. Installation requires pulling the image and running it with the appropriate configuration. The delivery includes deployment documentation, environment variable reference, and health check endpoints.</p>
+</section>
+<section id="package-delivery" class="level3" data-number="14.9.3">
+<h3 data-number="14.9.3" class="anchored" data-anchor-id="package-delivery"><span class="header-section-number">14.9.3</span> Package Delivery</h3>
+<p>A Python library is built as a wheel file. The artifact is the wheel. The release process builds the wheel, signs it, and uploads it to PyPI. The distribution channel is PyPI. Installation requires a single pip command. The delivery includes the README, the API documentation, and the changelog. The consumer can install the library without ever seeing the source code.</p>
+</section>
+<section id="book-chapter-delivery" class="level3" data-number="14.9.4">
+<h3 data-number="14.9.4" class="anchored" data-anchor-id="book-chapter-delivery"><span class="header-section-number">14.9.4</span> Book Chapter Delivery</h3>
+<p>A book chapter is written in Quarto markdown. The artifact is the rendered PDF or HTML. The release process compiles the chapter, includes it in the book’s build, and publishes the book. The distribution channel is the book’s publication platform. Installation is the act of purchasing or downloading the book. The delivery includes the chapter’s content, its formatting, and its cross-references to other chapters.</p>
+</section>
+<section id="blueprint-delivery" class="level3" data-number="14.9.5">
+<h3 data-number="14.9.5" class="anchored" data-anchor-id="blueprint-delivery"><span class="header-section-number">14.9.5</span> Blueprint Delivery</h3>
+<p>A blueprint specification is written in a structured format. The artifact is a specification document and a generated scaffold. The release process validates the specification, generates the scaffold, and publishes both to a blueprint registry. The distribution channel is the registry. Installation requires importing the blueprint into a project and running the scaffold generator. The delivery includes the specification, the scaffold, and the usage documentation.</p>
+</section>
+</section>
+<section id="chapter-integration" class="level2" data-number="14.10">
+<h2 data-number="14.10" class="anchored" data-anchor-id="chapter-integration"><span class="header-section-number">14.10</span> Chapter Integration</h2>
+<p>This chapter has defined the discipline of delivery: the transformation of a working system into a usable artifact that consumers can obtain, install, and depend on. Chapter 14 extends this by addressing what happens after delivery — how the consumer learns to use the system through documentation, examples, and onboarding. Delivery makes the system available. Documentation and usability make it accessible. Handoff makes it owned by its users. The next chapter addresses the language of making a system truly usable by someone other than its builder.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch12.html" class="pagination-link" aria-label="Chapter 12 — Testing, Debugging, and Verification">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 12 — Testing, Debugging, and Verification</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch14.html" class="pagination-link" aria-label="Chapter 14 — Usability, Documentation, and Handoff">
+        <span class="nav-page-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Chapter 14 — Usability, Documentation, and Handoff</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

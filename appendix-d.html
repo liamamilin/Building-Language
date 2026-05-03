@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Appendix D — The Building Loop Template – Building Language</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./appendix-c.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-5ccb035bea26c1e21f80f44cf7c27909.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./appendix-a.html">Appendices</a></li><li class="breadcrumb-item"><a href="./appendix-d.html">Appendix D — The Building Loop Template</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Building Language</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Building Orientation</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Chapter 1 — Idea, Intent, and Buildable Object</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Chapter 2 — Problem, User, and Use Case</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Chapter 3 — Requirement, Constraint, and Success Criteria</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Specification Language</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Chapter 4 — From Vague Idea to Clear Spec</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Chapter 5 — Scope, Version, and Non-Goals</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chapter 6 — Acceptance Criteria and Definition of Done</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Design Language</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 7 — Components, Interfaces, and Responsibilities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 8 — Workflow, State, and Data Flow</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 9 — Architecture, Trade-Off, and Design Rationale</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Execution and Verification Language</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 10 — Task Decomposition and Build Plan</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 11 — Implementation, Integration, and Dependency</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 12 — Testing, Debugging, and Verification</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Delivery and Use Language</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Chapter 13 — Artifact, Release, and Delivery</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Chapter 14 — Usability, Documentation, and Handoff</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Chapter 15 — Operation, Observability, and Reliability</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI — Evolutionary Building System</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 16 — Feedback, Refactor, and Improvement</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Chapter 17 — Roadmap, Scaling, and Project Evolution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Chapter 18 — The Building Loop</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Conclusion</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix A — Core Vocabulary of Building Language</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix B — Diagnostic Question Bank</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix C — Sentence Pattern Library</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-d.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Appendix D — The Building Loop Template</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#project-name" id="toc-project-name" class="nav-link active" data-scroll-target="#project-name">1. Project Name</a></li>
+  <li><a href="#initial-idea" id="toc-initial-idea" class="nav-link" data-scroll-target="#initial-idea">2. Initial Idea</a></li>
+  <li><a href="#intent" id="toc-intent" class="nav-link" data-scroll-target="#intent">3. Intent</a></li>
+  <li><a href="#buildable-object" id="toc-buildable-object" class="nav-link" data-scroll-target="#buildable-object">4. Buildable Object</a></li>
+  <li><a href="#primary-user" id="toc-primary-user" class="nav-link" data-scroll-target="#primary-user">5. Primary User</a></li>
+  <li><a href="#use-context" id="toc-use-context" class="nav-link" data-scroll-target="#use-context">6. Use Context</a></li>
+  <li><a href="#problem" id="toc-problem" class="nav-link" data-scroll-target="#problem">7. Problem</a></li>
+  <li><a href="#need" id="toc-need" class="nav-link" data-scroll-target="#need">8. Need</a></li>
+  <li><a href="#requirements" id="toc-requirements" class="nav-link" data-scroll-target="#requirements">9. Requirements</a></li>
+  <li><a href="#constraints" id="toc-constraints" class="nav-link" data-scroll-target="#constraints">10. Constraints</a></li>
+  <li><a href="#success-criteria" id="toc-success-criteria" class="nav-link" data-scroll-target="#success-criteria">11. Success Criteria</a></li>
+  <li><a href="#scope" id="toc-scope" class="nav-link" data-scroll-target="#scope">12. Scope</a></li>
+  <li><a href="#spec" id="toc-spec" class="nav-link" data-scroll-target="#spec">13. Spec</a></li>
+  <li><a href="#components" id="toc-components" class="nav-link" data-scroll-target="#components">14. Components</a></li>
+  <li><a href="#workflow" id="toc-workflow" class="nav-link" data-scroll-target="#workflow">15. Workflow</a></li>
+  <li><a href="#design-trade-offs" id="toc-design-trade-offs" class="nav-link" data-scroll-target="#design-trade-offs">16. Design Trade-Offs</a></li>
+  <li><a href="#task-plan" id="toc-task-plan" class="nav-link" data-scroll-target="#task-plan">17. Task Plan</a></li>
+  <li><a href="#implementation-notes" id="toc-implementation-notes" class="nav-link" data-scroll-target="#implementation-notes">18. Implementation Notes</a></li>
+  <li><a href="#integration-points" id="toc-integration-points" class="nav-link" data-scroll-target="#integration-points">19. Integration Points</a></li>
+  <li><a href="#tests" id="toc-tests" class="nav-link" data-scroll-target="#tests">20. Tests</a></li>
+  <li><a href="#debugging-notes" id="toc-debugging-notes" class="nav-link" data-scroll-target="#debugging-notes">21. Debugging Notes</a></li>
+  <li><a href="#verification-criteria" id="toc-verification-criteria" class="nav-link" data-scroll-target="#verification-criteria">22. Verification Criteria</a></li>
+  <li><a href="#delivery-artifact" id="toc-delivery-artifact" class="nav-link" data-scroll-target="#delivery-artifact">23. Delivery Artifact</a></li>
+  <li><a href="#documentation" id="toc-documentation" class="nav-link" data-scroll-target="#documentation">24. Documentation</a></li>
+  <li><a href="#observability" id="toc-observability" class="nav-link" data-scroll-target="#observability">25. Observability</a></li>
+  <li><a href="#failure-modes" id="toc-failure-modes" class="nav-link" data-scroll-target="#failure-modes">26. Failure Modes</a></li>
+  <li><a href="#feedback" id="toc-feedback" class="nav-link" data-scroll-target="#feedback">27. Feedback</a></li>
+  <li><a href="#next-iteration" id="toc-next-iteration" class="nav-link" data-scroll-target="#next-iteration">28. Next Iteration</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./appendix-a.html">Appendices</a></li><li class="breadcrumb-item"><a href="./appendix-d.html">Appendix D — The Building Loop Template</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Appendix D — The Building Loop Template</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>This appendix provides a practical, reusable template for any building project. Each section includes a guiding question or instruction. Work through the template sequentially, completing each section before moving to the next. The template follows the Building Loop stages and can be used for a full project or a single iteration.</p>
+<hr>
+<section id="project-name" class="level2">
+<h2 class="anchored" data-anchor-id="project-name">1. Project Name</h2>
+<blockquote class="blockquote">
+<p><em>Give this project or iteration a short, descriptive name that will be used consistently in all communications.</em></p>
+</blockquote>
+<blockquote class="blockquote">
+<p><em>Identify the version or iteration number if this is part of a larger sequence.</em></p>
+</blockquote>
+<p>Project Name: _________________________________________________</p>
+<p>Version / Iteration: _________________________________________________</p>
+<p>Date: _________________________________________________</p>
+<hr>
+</section>
+<section id="initial-idea" class="level2">
+<h2 class="anchored" data-anchor-id="initial-idea">2. Initial Idea</h2>
+<blockquote class="blockquote">
+<p><em>Capture the raw idea before refining it. What prompted this effort? What is the seed thought?</em></p>
+</blockquote>
+<hr>
+<hr>
+<hr>
+<hr>
+</section>
+<section id="intent" class="level2">
+<h2 class="anchored" data-anchor-id="intent">3. Intent</h2>
+<blockquote class="blockquote">
+<p><em>What are you actually trying to create, and why? State the purpose in terms of what the user will be able to do differently. Push past the surface answer to find the deepest reason.</em></p>
+</blockquote>
+<blockquote class="blockquote">
+<p><em>Use this pattern: “I am not merely building X; I am building X for Y in context Z.”</em></p>
+</blockquote>
+<p>Intent Statement: _______________________________________________________________________________ _______________________________________________________________________________ _______________________________________________________________________________</p>
+<hr>
+</section>
+<section id="buildable-object" class="level2">
+<h2 class="anchored" data-anchor-id="buildable-object">4. Buildable Object</h2>
+<blockquote class="blockquote">
+<p><em>Describe the concrete thing you will build in a single, precise sentence. Make sure it is small enough to complete in one iteration. If it is not, decompose it further.</em></p>
+</blockquote>
+<blockquote class="blockquote">
+<p><em>Ask: Can someone else take this description and begin building?</em></p>
+</blockquote>
+<p>Buildable Object: _______________________________________________________________________________ _______________________________________________________________________________</p>
+<p>Is this the smallest buildable object that moves toward the intent? ☐ Yes ☐ No — if no, what is?</p>
+<hr>
+<hr>
+</section>
+<section id="primary-user" class="level2">
+<h2 class="anchored" data-anchor-id="primary-user">5. Primary User</h2>
+<blockquote class="blockquote">
+<p><em>Who is the primary user? Describe them specifically — not “the user” but a real person or role. What is their context, their existing knowledge, their environment?</em></p>
+</blockquote>
+<p>Primary User: _________________________________________________</p>
+<p>User Context: _________________________________________________</p>
+<p>User’s Goal: _________________________________________________</p>
+<hr>
+</section>
+<section id="use-context" class="level2">
+<h2 class="anchored" data-anchor-id="use-context">6. Use Context</h2>
+<blockquote class="blockquote">
+<p><em>Under what conditions will the system be used? Consider environment, device, connectivity, time pressure, frequency of use, and emotional state.</em></p>
+</blockquote>
+<hr>
+<hr>
+<hr>
+<hr>
+</section>
+<section id="problem" class="level2">
+<h2 class="anchored" data-anchor-id="problem">7. Problem</h2>
+<blockquote class="blockquote">
+<p><em>What gap exists between the current state and the desired state? Who experiences it, and how is it solved today? What are the shortcomings of the current solution?</em></p>
+</blockquote>
+<p>Current State: _________________________________________________</p>
+<p>Desired State: _________________________________________________</p>
+<p>Who Experiences the Problem: _________________________________________________</p>
+<p>How It Is Solved Today: _________________________________________________</p>
+<p>Shortcomings of Current Solution: _________________________________________________</p>
+<hr>
+</section>
+<section id="need" class="level2">
+<h2 class="anchored" data-anchor-id="need">8. Need</h2>
+<blockquote class="blockquote">
+<p><em>What does the user truly need? Distinguish this from what they say they want. A need is fundamental; a want is a proposed solution.</em></p>
+</blockquote>
+<p>User’s Fundamental Need: _________________________________________________</p>
+<p>Evidence This Is a Real Need: _________________________________________________</p>
+<hr>
+</section>
+<section id="requirements" class="level2">
+<h2 class="anchored" data-anchor-id="requirements">9. Requirements</h2>
+<blockquote class="blockquote">
+<p><em>What must the system do? List each requirement as a specific, testable capability. Use the pattern: “The system must [action] when [condition].” Distinguish mandatory requirements from nice-to-haves.</em></p>
+</blockquote>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Requirement</th>
+<th>Priority (M/S/N)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><em>M = Mandatory, S = Should have, N = Nice to have</em></p>
+<hr>
+</section>
+<section id="constraints" class="level2">
+<h2 class="anchored" data-anchor-id="constraints">10. Constraints</h2>
+<blockquote class="blockquote">
+<p><em>What are the non-negotiable limitations the system must respect? Include technical, business, regulatory, timeline, and resource constraints. Mark each as hard (cannot be changed) or soft (negotiable).</em></p>
+</blockquote>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Constraint</th>
+<th>Hard/Soft</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="success-criteria" class="level2">
+<h2 class="anchored" data-anchor-id="success-criteria">11. Success Criteria</h2>
+<blockquote class="blockquote">
+<p><em>How will you know if this effort was successful? Define measurable criteria — not just “it works” but specific, observable conditions. Connect each criterion to the intent.</em></p>
+</blockquote>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Success Criterion</th>
+<th>Target Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="scope" class="level2">
+<h2 class="anchored" data-anchor-id="scope">12. Scope</h2>
+<blockquote class="blockquote">
+<p><em>Define what is included in and explicitly excluded from this version. Be precise about boundaries.</em></p>
+</blockquote>
+<p><strong>Includes (In Scope):</strong> - _________________________________________________ - _________________________________________________ - _________________________________________________</p>
+<p><strong>Excludes (Out of Scope / Non-Goals):</strong> - _________________________________________________ - _________________________________________________ - _________________________________________________</p>
+<p><strong>This version is:</strong> ☐ MVP / Prototype ☐ Iteration toward a larger system ☐ A complete release</p>
+<hr>
+</section>
+<section id="spec" class="level2">
+<h2 class="anchored" data-anchor-id="spec">13. Spec</h2>
+<blockquote class="blockquote">
+<p><em>Describe in precise terms what the buildable object must do. Cover normal operation, error conditions, and edge cases. The spec should be detailed enough that a new team member could implement from it without asking clarifying questions.</em></p>
+</blockquote>
+<p><strong>Behavioral Description:</strong> _______________________________________________________________________________ _______________________________________________________________________________ _______________________________________________________________________________</p>
+<p><strong>Inputs:</strong> _________________________________________________</p>
+<p><strong>Outputs:</strong> _________________________________________________</p>
+<p><strong>Error Conditions:</strong> _________________________________________________</p>
+<p><strong>Edge Cases:</strong> _________________________________________________</p>
+<p><strong>Acceptance Criteria (per requirement):</strong> | Requirement # | Acceptance Criterion | |—|—| | 1 | | | 2 | | | 3 | | | 4 | |</p>
+<hr>
+</section>
+<section id="components" class="level2">
+<h2 class="anchored" data-anchor-id="components">14. Components</h2>
+<blockquote class="blockquote">
+<p><em>Break the system into its major components. For each component, state its name, responsibility, and the interface it exposes to other components.</em></p>
+</blockquote>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Component</th>
+<th>Responsibility</th>
+<th>Interface</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Key Interfaces Between Components:</strong> _______________________________________________________________________________ _______________________________________________________________________________ _______________________________________________________________________________</p>
+<hr>
+</section>
+<section id="workflow" class="level2">
+<h2 class="anchored" data-anchor-id="workflow">15. Workflow</h2>
+<blockquote class="blockquote">
+<p><em>Describe the primary workflows the system supports. For each workflow, identify the trigger, the steps, and the outcome. Model the state transitions that the system or key entities go through.</em></p>
+</blockquote>
+<p><strong>Primary Workflow:</strong> Trigger: _________________________________________________ Steps: _________________________________________________ Outcome: _________________________________________________</p>
+<p><strong>State Transitions (Entity: _______________):</strong> | Current State | Event | Next State | |—|—|—| | | | | | | | | | | | |</p>
+<p><strong>Data Flow Description:</strong> _______________________________________________________________________________ _______________________________________________________________________________</p>
+<hr>
+</section>
+<section id="design-trade-offs" class="level2">
+<h2 class="anchored" data-anchor-id="design-trade-offs">16. Design Trade-Offs</h2>
+<blockquote class="blockquote">
+<p><em>What design decisions did you make, and what alternatives did you consider? For each trade-off, state the options, what you chose, and why. This section is critical for future builders who will wonder why things are the way they are.</em></p>
+</blockquote>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Decision</th>
+<th>Options Considered</th>
+<th>Chosen Approach</th>
+<th>Rationale</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Key Assumptions Underlying These Decisions:</strong> _______________________________________________________________________________ _______________________________________________________________________________</p>
+<hr>
+</section>
+<section id="task-plan" class="level2">
+<h2 class="anchored" data-anchor-id="task-plan">17. Task Plan</h2>
+<blockquote class="blockquote">
+<p><em>Decompose the buildable object into discrete tasks. For each task, identify dependencies, estimated effort, and the person responsible. Tasks should be small enough to complete in a day or less.</em></p>
+</blockquote>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Task</th>
+<th>Dependencies</th>
+<th>Effort Est.</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Critical Path:</strong> _________________________________________________</p>
+<p><strong>Milestones:</strong> 1. _________________________________________________ 2. _________________________________________________ 3. _________________________________________________</p>
+<hr>
+</section>
+<section id="implementation-notes" class="level2">
+<h2 class="anchored" data-anchor-id="implementation-notes">18. Implementation Notes</h2>
+<blockquote class="blockquote">
+<p><em>During implementation, record observations, deviations from the design, and decisions made in response to discovered details. This is a living section.</em></p>
+</blockquote>
+<hr>
+<hr>
+<hr>
+<hr>
+<hr>
+</section>
+<section id="integration-points" class="level2">
+<h2 class="anchored" data-anchor-id="integration-points">19. Integration Points</h2>
+<blockquote class="blockquote">
+<p><em>Identify all points where this buildable object connects to other systems, components, or services. Describe the integration mechanism, data exchanged, and any assumptions about the other side.</em></p>
+</blockquote>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Integration Point</th>
+<th>Connected To</th>
+<th>Mechanism</th>
+<th>Data Exchanged</th>
+<th>Assumptions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="tests" class="level2">
+<h2 class="anchored" data-anchor-id="tests">20. Tests</h2>
+<blockquote class="blockquote">
+<p><em>Define the tests that will verify the buildable object. Include unit tests, integration tests, and end-to-end tests. Each test should map back to a requirement or acceptance criterion.</em></p>
+</blockquote>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Test</th>
+<th>Type (U/I/E)</th>
+<th>Requirement #</th>
+<th>Pass Condition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><em>U = Unit, I = Integration, E = End-to-end</em></p>
+<p><strong>Test Coverage Targets:</strong> - Unit test coverage: ______ % - Critical paths covered? ☐ Yes ☐ No - Edge cases covered? ☐ Yes ☐ No</p>
+<hr>
+</section>
+<section id="debugging-notes" class="level2">
+<h2 class="anchored" data-anchor-id="debugging-notes">21. Debugging Notes</h2>
+<blockquote class="blockquote">
+<p><em>Record any defects discovered, their root causes, and how they were resolved. Use this section to track patterns that may indicate deeper issues.</em></p>
+</blockquote>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Bug</th>
+<th>Symptom</th>
+<th>Root Cause</th>
+<th>Resolution</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Recurring Patterns Observed:</strong> _______________________________________________________________________________</p>
+<hr>
+</section>
+<section id="verification-criteria" class="level2">
+<h2 class="anchored" data-anchor-id="verification-criteria">22. Verification Criteria</h2>
+<blockquote class="blockquote">
+<p><em>How do you know the system meets its spec? Run through the acceptance criteria and record the results. Verification should be objective and repeatable.</em></p>
+</blockquote>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Acceptance Criterion</th>
+<th>Result (Pass/Fail)</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Overall Verification Result:</strong> ☐ Pass ☐ Conditional Pass ☐ Fail</p>
+<p><strong>Open Issues:</strong> _______________________________________________________________________________</p>
+<hr>
+</section>
+<section id="delivery-artifact" class="level2">
+<h2 class="anchored" data-anchor-id="delivery-artifact">23. Delivery Artifact</h2>
+<blockquote class="blockquote">
+<p><em>What is being delivered? Describe the artifact, its version, its format, and where it can be found. Include any prerequisites that the recipient needs to use it.</em></p>
+</blockquote>
+<p>Artifact: _________________________________________________ Version: _________________________________________________ Format: _________________________________________________ Location: _________________________________________________ Prerequisites: _________________________________________________</p>
+<p><strong>Deployment / Distribution Instructions:</strong> _______________________________________________________________________________ _______________________________________________________________________________</p>
+<p><strong>Rollback Plan:</strong> _______________________________________________________________________________</p>
+<hr>
+</section>
+<section id="documentation" class="level2">
+<h2 class="anchored" data-anchor-id="documentation">24. Documentation</h2>
+<blockquote class="blockquote">
+<p><em>What documentation has been created or updated? Include user documentation, technical documentation, operational runbooks, and API references.</em></p>
+</blockquote>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Document</th>
+<th>Audience</th>
+<th>Location</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Known Documentation Gaps:</strong> _______________________________________________________________________________</p>
+<hr>
+</section>
+<section id="observability" class="level2">
+<h2 class="anchored" data-anchor-id="observability">25. Observability</h2>
+<blockquote class="blockquote">
+<p><em>How will the system be observed in operation? Define the monitoring, logging, alerting, and tracing mechanisms. Specify what constitutes normal vs.&nbsp;abnormal behavior.</em></p>
+</blockquote>
+<p><strong>Monitoring:</strong> - Health signals: _________________________________________________ - Metrics collected: _________________________________________________ - Dashboards: _________________________________________________</p>
+<p><strong>Logging:</strong> - Log levels used: _________________________________________________ - Key events logged: _________________________________________________ - Log aggregation: _________________________________________________</p>
+<p><strong>Alerting:</strong> - Alert conditions: _________________________________________________ - Notification channels: _________________________________________________ - Escalation path: _________________________________________________</p>
+<p><strong>Tracing:</strong> - Distributed tracing enabled? ☐ Yes ☐ No - Trace sampling rate: ______ %</p>
+<hr>
+</section>
+<section id="failure-modes" class="level2">
+<h2 class="anchored" data-anchor-id="failure-modes">26. Failure Modes</h2>
+<blockquote class="blockquote">
+<p><em>What can go wrong, and how will the system respond? Identify the most likely and most dangerous failure modes, and document the expected system behavior for each.</em></p>
+</blockquote>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Failure Mode</th>
+<th>Impact</th>
+<th>System Response</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Recovery Procedures:</strong> _______________________________________________________________________________ _______________________________________________________________________________</p>
+<hr>
+</section>
+<section id="feedback" class="level2">
+<h2 class="anchored" data-anchor-id="feedback">27. Feedback</h2>
+<blockquote class="blockquote">
+<p><em>What feedback has been gathered from users, stakeholders, and operations? What does it tell you about the system’s fit, quality, and value?</em></p>
+</blockquote>
+<p><strong>User Feedback:</strong> _______________________________________________________________________________</p>
+<p><strong>Stakeholder Feedback:</strong> _______________________________________________________________________________</p>
+<p><strong>Operational Feedback:</strong> _______________________________________________________________________________</p>
+<p><strong>Key Insights:</strong> 1. _________________________________________________ 2. _________________________________________________ 3. _________________________________________________</p>
+<hr>
+</section>
+<section id="next-iteration" class="level2">
+<h2 class="anchored" data-anchor-id="next-iteration">28. Next Iteration</h2>
+<blockquote class="blockquote">
+<p><em>Based on the feedback and observations from this iteration, what should happen next? Define the most important thing to build, improve, or learn in the next cycle.</em></p>
+</blockquote>
+<p><strong>What We Learned in This Iteration:</strong> _______________________________________________________________________________ _______________________________________________________________________________</p>
+<p><strong>What We Would Do Differently:</strong> _______________________________________________________________________________</p>
+<p><strong>Priority for Next Iteration:</strong> _______________________________________________________________________________</p>
+<p><strong>Open Questions for Next Iteration:</strong> 1. _________________________________________________ 2. _________________________________________________ 3. _________________________________________________</p>
+<p><strong>Proposed Next Buildable Object:</strong> _______________________________________________________________________________</p>
+<hr>
+<p><em>End of Building Loop Template. Copy this template for each new project or iteration.</em></p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./appendix-c.html" class="pagination-link" aria-label="Appendix C — Sentence Pattern Library">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Appendix C — Sentence Pattern Library</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

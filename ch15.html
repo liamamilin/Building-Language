@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>16&nbsp; Chapter 15 — Operation, Observability, and Reliability – Building Language</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch16.html" rel="next">
+<link href="./ch14.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-5ccb035bea26c1e21f80f44cf7c27909.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch13.html">Part V — Delivery and Use Language</a></li><li class="breadcrumb-item"><a href="./ch15.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Chapter 15 — Operation, Observability, and Reliability</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Building Language</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Building Orientation</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Chapter 1 — Idea, Intent, and Buildable Object</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Chapter 2 — Problem, User, and Use Case</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Chapter 3 — Requirement, Constraint, and Success Criteria</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Specification Language</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Chapter 4 — From Vague Idea to Clear Spec</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Chapter 5 — Scope, Version, and Non-Goals</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chapter 6 — Acceptance Criteria and Definition of Done</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Design Language</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 7 — Components, Interfaces, and Responsibilities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 8 — Workflow, State, and Data Flow</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 9 — Architecture, Trade-Off, and Design Rationale</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Execution and Verification Language</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 10 — Task Decomposition and Build Plan</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 11 — Implementation, Integration, and Dependency</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 12 — Testing, Debugging, and Verification</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Delivery and Use Language</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Chapter 13 — Artifact, Release, and Delivery</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Chapter 14 — Usability, Documentation, and Handoff</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch15.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Chapter 15 — Operation, Observability, and Reliability</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI — Evolutionary Building System</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 16 — Feedback, Refactor, and Improvement</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Chapter 17 — Roadmap, Scaling, and Project Evolution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Chapter 18 — The Building Loop</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Conclusion</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix A — Core Vocabulary of Building Language</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix B — Diagnostic Question Bank</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix C — Sentence Pattern Library</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix D — The Building Loop Template</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#opening-thesis" id="toc-opening-thesis" class="nav-link active" data-scroll-target="#opening-thesis"><span class="header-section-number">16.1</span> Opening Thesis</a></li>
+  <li><a href="#core-problem" id="toc-core-problem" class="nav-link" data-scroll-target="#core-problem"><span class="header-section-number">16.2</span> Core Problem</a></li>
+  <li><a href="#conceptual-framework" id="toc-conceptual-framework" class="nav-link" data-scroll-target="#conceptual-framework"><span class="header-section-number">16.3</span> Conceptual Framework</a>
+  <ul class="collapse">
+  <li><a href="#operation" id="toc-operation" class="nav-link" data-scroll-target="#operation"><span class="header-section-number">16.3.1</span> Operation</a></li>
+  <li><a href="#observability" id="toc-observability" class="nav-link" data-scroll-target="#observability"><span class="header-section-number">16.3.2</span> Observability</a></li>
+  <li><a href="#logging" id="toc-logging" class="nav-link" data-scroll-target="#logging"><span class="header-section-number">16.3.3</span> Logging</a></li>
+  <li><a href="#trace" id="toc-trace" class="nav-link" data-scroll-target="#trace"><span class="header-section-number">16.3.4</span> Trace</a></li>
+  <li><a href="#monitoring" id="toc-monitoring" class="nav-link" data-scroll-target="#monitoring"><span class="header-section-number">16.3.5</span> Monitoring</a></li>
+  <li><a href="#maintenance" id="toc-maintenance" class="nav-link" data-scroll-target="#maintenance"><span class="header-section-number">16.3.6</span> Maintenance</a></li>
+  <li><a href="#reliability" id="toc-reliability" class="nav-link" data-scroll-target="#reliability"><span class="header-section-number">16.3.7</span> Reliability</a></li>
+  <li><a href="#failure-mode" id="toc-failure-mode" class="nav-link" data-scroll-target="#failure-mode"><span class="header-section-number">16.3.8</span> Failure Mode</a></li>
+  <li><a href="#recovery" id="toc-recovery" class="nav-link" data-scroll-target="#recovery"><span class="header-section-number">16.3.9</span> Recovery</a></li>
+  </ul></li>
+  <li><a href="#building-language-vocabulary" id="toc-building-language-vocabulary" class="nav-link" data-scroll-target="#building-language-vocabulary"><span class="header-section-number">16.4</span> Building Language Vocabulary</a></li>
+  <li><a href="#sentence-patterns" id="toc-sentence-patterns" class="nav-link" data-scroll-target="#sentence-patterns"><span class="header-section-number">16.5</span> Sentence Patterns</a></li>
+  <li><a href="#distinctions" id="toc-distinctions" class="nav-link" data-scroll-target="#distinctions"><span class="header-section-number">16.6</span> Distinctions</a>
+  <ul class="collapse">
+  <li><a href="#operation-vs.-delivery" id="toc-operation-vs.-delivery" class="nav-link" data-scroll-target="#operation-vs.-delivery"><span class="header-section-number">16.6.1</span> Operation vs.&nbsp;Delivery</a></li>
+  <li><a href="#logging-vs.-observability" id="toc-logging-vs.-observability" class="nav-link" data-scroll-target="#logging-vs.-observability"><span class="header-section-number">16.6.2</span> Logging vs.&nbsp;Observability</a></li>
+  <li><a href="#trace-vs.-output" id="toc-trace-vs.-output" class="nav-link" data-scroll-target="#trace-vs.-output"><span class="header-section-number">16.6.3</span> Trace vs.&nbsp;Output</a></li>
+  <li><a href="#monitoring-vs.-occasional-checking" id="toc-monitoring-vs.-occasional-checking" class="nav-link" data-scroll-target="#monitoring-vs.-occasional-checking"><span class="header-section-number">16.6.4</span> Monitoring vs.&nbsp;Occasional Checking</a></li>
+  <li><a href="#reliability-vs.-correctness" id="toc-reliability-vs.-correctness" class="nav-link" data-scroll-target="#reliability-vs.-correctness"><span class="header-section-number">16.6.5</span> Reliability vs.&nbsp;Correctness</a></li>
+  <li><a href="#failure-mode-vs.-bug" id="toc-failure-mode-vs.-bug" class="nav-link" data-scroll-target="#failure-mode-vs.-bug"><span class="header-section-number">16.6.6</span> Failure Mode vs.&nbsp;Bug</a></li>
+  <li><a href="#recovery-vs.-restart" id="toc-recovery-vs.-restart" class="nav-link" data-scroll-target="#recovery-vs.-restart"><span class="header-section-number">16.6.7</span> Recovery vs.&nbsp;Restart</a></li>
+  </ul></li>
+  <li><a href="#diagnostic-questions" id="toc-diagnostic-questions" class="nav-link" data-scroll-target="#diagnostic-questions"><span class="header-section-number">16.7</span> Diagnostic Questions</a></li>
+  <li><a href="#concrete-examples" id="toc-concrete-examples" class="nav-link" data-scroll-target="#concrete-examples"><span class="header-section-number">16.8</span> Concrete Examples</a>
+  <ul class="collapse">
+  <li><a href="#ai-service-operation" id="toc-ai-service-operation" class="nav-link" data-scroll-target="#ai-service-operation"><span class="header-section-number">16.8.1</span> AI Service Operation</a></li>
+  <li><a href="#cli-tool-reliability" id="toc-cli-tool-reliability" class="nav-link" data-scroll-target="#cli-tool-reliability"><span class="header-section-number">16.8.2</span> CLI Tool Reliability</a></li>
+  <li><a href="#api-service-observability" id="toc-api-service-observability" class="nav-link" data-scroll-target="#api-service-observability"><span class="header-section-number">16.8.3</span> API Service Observability</a></li>
+  <li><a href="#book-publishing-operation" id="toc-book-publishing-operation" class="nav-link" data-scroll-target="#book-publishing-operation"><span class="header-section-number">16.8.4</span> Book Publishing Operation</a></li>
+  <li><a href="#blueprint-system-reliability" id="toc-blueprint-system-reliability" class="nav-link" data-scroll-target="#blueprint-system-reliability"><span class="header-section-number">16.8.5</span> Blueprint System Reliability</a></li>
+  </ul></li>
+  <li><a href="#chapter-integration" id="toc-chapter-integration" class="nav-link" data-scroll-target="#chapter-integration"><span class="header-section-number">16.9</span> Chapter Integration</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch13.html">Part V — Delivery and Use Language</a></li><li class="breadcrumb-item"><a href="./ch15.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Chapter 15 — Operation, Observability, and Reliability</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Chapter 15 — Operation, Observability, and Reliability</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="opening-thesis" class="level2" data-number="16.1">
+<h2 data-number="16.1" class="anchored" data-anchor-id="opening-thesis"><span class="header-section-number">16.1</span> Opening Thesis</h2>
+<p>A system that cannot be observed cannot be reliably improved. A system that cannot be operated cannot be depended upon. A system that is not reliable will be replaced — not necessarily because it fails often, but because its failures are unpredictable, undiagnosable, and unrecoverable. Operation, observability, and reliability are the disciplines that transform a built system into a dependable system. They extend the builder’s responsibility beyond creation and delivery into the ongoing life of the system. A system that has been built but cannot be operated has not been finished. It has been abandoned in a running state.</p>
+</section>
+<section id="core-problem" class="level2" data-number="16.2">
+<h2 data-number="16.2" class="anchored" data-anchor-id="core-problem"><span class="header-section-number">16.2</span> Core Problem</h2>
+<p>Builders routinely treat operation as a separate concern from building — something that happens after the system is “complete.” This division produces systems that are hard to operate: they produce no useful logs, they fail silently, they require manual intervention for routine maintenance, and they provide no visibility into their internal state. When something goes wrong, the operator must reconstruct the system’s behavior from incomplete evidence, making debugging slow, stressful, and unreliable.</p>
+<p>The cost of poor operability is not just the time spent diagnosing failures. It is the erosion of trust. A system that fails unpredictably and cannot be diagnosed is a system that cannot be depended upon. Users stop relying on it. Teams stop maintaining it. The system enters a death spiral of declining reliability and increasing neglect.</p>
+<p>The remedy is to design for operation from the beginning. Operability is not something added after the system is built. It is a property that must be designed into the architecture, the implementation, and the documentation. Every component should produce useful observability data. Every failure mode should be documented and testable. Every recovery procedure should be automated or scripted.</p>
+</section>
+<section id="conceptual-framework" class="level2" data-number="16.3">
+<h2 data-number="16.3" class="anchored" data-anchor-id="conceptual-framework"><span class="header-section-number">16.3</span> Conceptual Framework</h2>
+<section id="operation" class="level3" data-number="16.3.1">
+<h3 data-number="16.3.1" class="anchored" data-anchor-id="operation"><span class="header-section-number">16.3.1</span> Operation</h3>
+<p>Operation is the ongoing activity of keeping a system running and available for use. It includes monitoring, responding to incidents, performing maintenance, applying updates, managing capacity, and handling failures. Operation is not a phase that follows building; it is a continuous activity that begins when the system is first deployed and continues until the system is decommissioned.</p>
+<p>The operational lifecycle includes: startup (initial deployment and configuration), steady-state (routine operation and monitoring), incident response (detecting and recovering from failures), maintenance (scheduled updates and changes), and decommissioning (shutting down the system gracefully).</p>
+</section>
+<section id="observability" class="level3" data-number="16.3.2">
+<h3 data-number="16.3.2" class="anchored" data-anchor-id="observability"><span class="header-section-number">16.3.2</span> Observability</h3>
+<p>Observability is the property of a system that allows an operator to understand its internal state from its external outputs. A system is observable if an operator can answer questions about its behavior without making changes to the system or adding new instrumentation. Observability is not the same as logging or monitoring. Logging and monitoring are practices that contribute to observability, but observability is a property of the system’s design.</p>
+<p>The three pillars of observability are logs, metrics, and traces. Logs are discrete records of events. Metrics are aggregated measurements over time. Traces are records of requests as they flow through the system. Each pillar provides a different perspective on the system’s behavior. A system with good observability supports all three and allows the operator to move between them to understand complex behavior.</p>
+</section>
+<section id="logging" class="level3" data-number="16.3.3">
+<h3 data-number="16.3.3" class="anchored" data-anchor-id="logging"><span class="header-section-number">16.3.3</span> Logging</h3>
+<p>Logging is the practice of recording events that occur during system operation. Logs are the most basic form of observability. A good log entry includes: a timestamp, a severity level, a source component, a unique identifier for the request or operation, and a structured message that includes relevant context.</p>
+<p>The discipline of logging is the discipline of knowing what to record. Logging everything produces noise that obscures signal. Logging nothing produces silence that conceals failures. The builder must decide what events are worth recording based on what questions the operator will need to answer. Common categories include: requests entering and leaving the system, errors and warnings, state transitions, and performance anomalies.</p>
+</section>
+<section id="trace" class="level3" data-number="16.3.4">
+<h3 data-number="16.3.4" class="anchored" data-anchor-id="trace"><span class="header-section-number">16.3.4</span> Trace</h3>
+<p>A trace is a record of a single request or operation as it propagates through multiple components of a distributed system. Traces provide end-to-end visibility that logs alone cannot. A log entry tells the operator what happened in one component. A trace tells the operator how that event relates to events in other components. Traces are essential for debugging performance problems and integration failures in distributed systems.</p>
+</section>
+<section id="monitoring" class="level3" data-number="16.3.5">
+<h3 data-number="16.3.5" class="anchored" data-anchor-id="monitoring"><span class="header-section-number">16.3.5</span> Monitoring</h3>
+<p>Monitoring is the practice of collecting and analyzing observability data to detect anomalies, measure performance, and track reliability. Monitoring is not passive observation. It is active investigation guided by hypotheses and informed by operational experience.</p>
+<p>Monitoring can be divided into two modes: alerting and exploration. Alerting is automated monitoring that triggers notifications when predefined conditions are met. Exploration is interactive monitoring where the operator investigates the system’s current state in response to a question or suspicion. Both modes are necessary. Alerting without exploration produces false alarms that erode trust. Exploration without alerting produces missed failures.</p>
+</section>
+<section id="maintenance" class="level3" data-number="16.3.6">
+<h3 data-number="16.3.6" class="anchored" data-anchor-id="maintenance"><span class="header-section-number">16.3.6</span> Maintenance</h3>
+<p>Maintenance is the performance of routine actions required to keep the system operating correctly. Maintenance includes applying security patches, updating dependencies, rotating credentials, backing up data, and cleaning up storage. Maintenance is not exciting, but it is essential. A system that does not receive regular maintenance will accumulate technical debt of a specific kind — operational debt — that eventually causes failures.</p>
+</section>
+<section id="reliability" class="level3" data-number="16.3.7">
+<h3 data-number="16.3.7" class="anchored" data-anchor-id="reliability"><span class="header-section-number">16.3.7</span> Reliability</h3>
+<p>Reliability is the probability that a system performs its intended function without failure over a specified period under specified conditions. Reliability is a quantitative property, measured by metrics like uptime, mean time between failures (MTBF), and mean time to recovery (MTTR). But reliability is also a qualitative property: a system that fails once a year for five minutes is more reliable than a system that fails once a week for one second, even if the raw uptime numbers differ.</p>
+<p>Reliability is not the same as correctness. A system can be correct (it does the right thing when it is running) but unreliable (it is frequently unavailable). A system can be reliable (it is always running) but incorrect (it does the wrong thing consistently). The builder must pursue both.</p>
+</section>
+<section id="failure-mode" class="level3" data-number="16.3.8">
+<h3 data-number="16.3.8" class="anchored" data-anchor-id="failure-mode"><span class="header-section-number">16.3.8</span> Failure Mode</h3>
+<p>A failure mode is a specific way in which a system can fail. Understanding failure modes is the foundation of reliability engineering. Each failure mode has: a trigger (what causes it), a symptom (how it manifests), a detection method (how it is discovered), a mitigation (how it is handled when it occurs), and a recovery procedure (how the system is restored to normal operation).</p>
+<p>Documenting failure modes is the operational equivalent of writing tests. Just as tests verify that the system behaves correctly under expected conditions, failure mode documentation prepares the operator for the conditions under which the system behaves incorrectly.</p>
+</section>
+<section id="recovery" class="level3" data-number="16.3.9">
+<h3 data-number="16.3.9" class="anchored" data-anchor-id="recovery"><span class="header-section-number">16.3.9</span> Recovery</h3>
+<p>Recovery is the process of restoring a system to normal operation after a failure. Recovery may be automatic (the system heals itself), manual (an operator performs steps), or partial (the system operates at reduced capacity). The goal of recovery is to minimize the impact of the failure and to return to full operation as quickly as possible.</p>
+<p>The distinction between recovery and restart is critical. Restarting a system after a failure without understanding the cause of the failure is not recovery; it is deferral. True recovery includes both restoring operation and diagnosing the root cause so that the same failure does not recur.</p>
+</section>
+</section>
+<section id="building-language-vocabulary" class="level2" data-number="16.4">
+<h2 data-number="16.4" class="anchored" data-anchor-id="building-language-vocabulary"><span class="header-section-number">16.4</span> Building Language Vocabulary</h2>
+<ul>
+<li><strong>Operation</strong>: The ongoing activity of keeping a system running and available.</li>
+<li><strong>Observability</strong>: The property that allows an operator to understand internal state from external outputs.</li>
+<li><strong>Logging</strong>: The practice of recording events during system operation.</li>
+<li><strong>Trace</strong>: A record of a request as it propagates through distributed components.</li>
+<li><strong>Monitoring</strong>: The practice of collecting and analyzing observability data.</li>
+<li><strong>Maintenance</strong>: Routine actions required to keep the system operating correctly.</li>
+<li><strong>Reliability</strong>: The probability of performing intended function without failure.</li>
+<li><strong>Failure Mode</strong>: A specific way in which a system can fail.</li>
+<li><strong>Recovery</strong>: The process of restoring normal operation after a failure.</li>
+<li><strong>Operational Debt</strong>: The accumulated cost of deferred operational work.</li>
+</ul>
+</section>
+<section id="sentence-patterns" class="level2" data-number="16.5">
+<h2 data-number="16.5" class="anchored" data-anchor-id="sentence-patterns"><span class="header-section-number">16.5</span> Sentence Patterns</h2>
+<ul>
+<li>“The operational state of this system is visible through: …”</li>
+<li>“This component logs the following events: …”</li>
+<li>“A trace of this request would show: …”</li>
+<li>“The monitoring dashboard for this system displays: …”</li>
+<li>“The failure mode for [scenario] is: trigger, symptom, detection, mitigation, recovery.”</li>
+<li>“The recovery procedure for this failure is: …”</li>
+<li>“Reliability is measured as [metric] and target is [value].”</li>
+<li>“This maintenance task should be performed [frequency] and includes: …”</li>
+<li>“The system is observable if an operator can answer [question] without modifying the system.”</li>
+</ul>
+</section>
+<section id="distinctions" class="level2" data-number="16.6">
+<h2 data-number="16.6" class="anchored" data-anchor-id="distinctions"><span class="header-section-number">16.6</span> Distinctions</h2>
+<section id="operation-vs.-delivery" class="level3" data-number="16.6.1">
+<h3 data-number="16.6.1" class="anchored" data-anchor-id="operation-vs.-delivery"><span class="header-section-number">16.6.1</span> Operation vs.&nbsp;Delivery</h3>
+<p>Delivery is the act of making the system available. Operation is the ongoing act of keeping it available. Delivery is a point in time. Operation is a continuous process. A system can be delivered (the artifact is published) without being operable (no one is running it). A system can be operable (it is running) without being delivered (it is not available to its intended users). The builder must ensure both.</p>
+</section>
+<section id="logging-vs.-observability" class="level3" data-number="16.6.2">
+<h3 data-number="16.6.2" class="anchored" data-anchor-id="logging-vs.-observability"><span class="header-section-number">16.6.2</span> Logging vs.&nbsp;Observability</h3>
+<p>Logging is a practice. Observability is a property. Logging contributes to observability, but observability requires more than logs. A system with verbose logs but no metrics, no traces, and no structured access to its state is not observable — it is noisy. The builder should ask: “Given the logs, can I answer the questions I will need to answer when something goes wrong?” If the answer is no, more logging is not the solution; better observability design is.</p>
+</section>
+<section id="trace-vs.-output" class="level3" data-number="16.6.3">
+<h3 data-number="16.6.3" class="anchored" data-anchor-id="trace-vs.-output"><span class="header-section-number">16.6.3</span> Trace vs.&nbsp;Output</h3>
+<p>Output is what the system produces for its users. A trace is what the system produces for its operators. Output answers “what did the system do?” Traces answer “how did the system do it?” A trace is not output; it is meta-output. It should never be visible to the user and should never affect the output. The builder must ensure that observability instrumentation does not change the system’s behavior.</p>
+</section>
+<section id="monitoring-vs.-occasional-checking" class="level3" data-number="16.6.4">
+<h3 data-number="16.6.4" class="anchored" data-anchor-id="monitoring-vs.-occasional-checking"><span class="header-section-number">16.6.4</span> Monitoring vs.&nbsp;Occasional Checking</h3>
+<p>Monitoring is continuous and automated. Occasional checking is periodic and manual. Monitoring detects problems as they occur. Occasional checking detects problems only if they happen to be visible at the moment of inspection. The difference is the difference between a smoke alarm and a person who occasionally sniffs the air. The builder should automate monitoring for all failure modes that can be detected automatically.</p>
+</section>
+<section id="reliability-vs.-correctness" class="level3" data-number="16.6.5">
+<h3 data-number="16.6.5" class="anchored" data-anchor-id="reliability-vs.-correctness"><span class="header-section-number">16.6.5</span> Reliability vs.&nbsp;Correctness</h3>
+<p>Correctness is about behavior. Reliability is about availability. A system that is correct but unavailable is useless. A system that is available but incorrect is dangerous. The builder must pursue both. The relationship between them is that reliability without correctness is not sustainable — an incorrect system will eventually be abandoned, no matter how available it is.</p>
+</section>
+<section id="failure-mode-vs.-bug" class="level3" data-number="16.6.6">
+<h3 data-number="16.6.6" class="anchored" data-anchor-id="failure-mode-vs.-bug"><span class="header-section-number">16.6.6</span> Failure Mode vs.&nbsp;Bug</h3>
+<p>A bug is a flaw in the system that causes incorrect behavior. A failure mode is a category of system behavior under specific conditions. A bug may cause a failure mode, but not all failure modes are caused by bugs. Some failure modes are inherent in the system’s design: a server will fail when it runs out of memory, a network service will fail when the network is partitioned, a database will fail when the disk is full. These are failure modes, not bugs. The builder must design for them regardless of whether the system is bug-free.</p>
+</section>
+<section id="recovery-vs.-restart" class="level3" data-number="16.6.7">
+<h3 data-number="16.6.7" class="anchored" data-anchor-id="recovery-vs.-restart"><span class="header-section-number">16.6.7</span> Recovery vs.&nbsp;Restart</h3>
+<p>Recovery is restoration to full operation with understanding of the cause. Restart is restoration to operation without understanding. Restart is appropriate when the cost of understanding exceeds the cost of potential recurrence. Recovery is appropriate when the failure mode is known or when the cost of recurrence is high. The builder should decide in advance which failures warrant full recovery and which warrant a simple restart.</p>
+</section>
+</section>
+<section id="diagnostic-questions" class="level2" data-number="16.7">
+<h2 data-number="16.7" class="anchored" data-anchor-id="diagnostic-questions"><span class="header-section-number">16.7</span> Diagnostic Questions</h2>
+<ul>
+<li>Can the operator determine the system’s internal state without modifying it?</li>
+<li>What questions about the system’s behavior cannot be answered from the available observability data?</li>
+<li>Are all failure modes documented with trigger, symptom, detection, mitigation, and recovery?</li>
+<li>Can the system recover automatically from the most common failure modes?</li>
+<li>Is monitoring continuous and automated, or does it depend on occasional manual checks?</li>
+<li>What operational debt has accumulated, and what is the plan to address it?</li>
+<li>How long would it take a new operator to diagnose and recover from a common failure?</li>
+<li>Is reliability measured, tracked, and compared against a target?</li>
+<li>What maintenance tasks are required, and are they automated or documented?</li>
+</ul>
+</section>
+<section id="concrete-examples" class="level2" data-number="16.8">
+<h2 data-number="16.8" class="anchored" data-anchor-id="concrete-examples"><span class="header-section-number">16.8</span> Concrete Examples</h2>
+<section id="ai-service-operation" class="level3" data-number="16.8.1">
+<h3 data-number="16.8.1" class="anchored" data-anchor-id="ai-service-operation"><span class="header-section-number">16.8.1</span> AI Service Operation</h3>
+<p>An AI-powered classification service logs each request with a unique ID, the input text, the model used, the classification result, the confidence score, and the processing time. Metrics track request volume, error rate, and latency distribution. Traces track each request through the API gateway, the model server, and the result storage. The monitoring dashboard shows real-time request volume and error rate with alerts for anomalies. The failure mode documentation covers: model server crash (trigger: out-of-memory; detection: health check fails; recovery: auto-restart with model reload), classification timeout (trigger: input exceeds size limit; detection: latency spike; mitigation: input size validation), and stale model (trigger: model version mismatch; detection: version check on startup; recovery: re-pull model from registry). The operator can diagnose any common failure within minutes.</p>
+</section>
+<section id="cli-tool-reliability" class="level3" data-number="16.8.2">
+<h3 data-number="16.8.2" class="anchored" data-anchor-id="cli-tool-reliability"><span class="header-section-number">16.8.2</span> CLI Tool Reliability</h3>
+<p>A CLI tool that processes data files provides structured logging with timestamps and severity levels. When a file processing fails, the log records the file name, the line number where the error occurred, and the error type. The failure mode documentation covers: malformed input (detection: parsing error; recovery: skip line and continue), missing output directory (detection: directory not found; recovery: create directory automatically), and disk full (detection: write error; recovery: report error with disk usage information). The operator can diagnose failures from the logs without needing to reproduce the issue.</p>
+</section>
+<section id="api-service-observability" class="level3" data-number="16.8.3">
+<h3 data-number="16.8.3" class="anchored" data-anchor-id="api-service-observability"><span class="header-section-number">16.8.3</span> API Service Observability</h3>
+<p>A REST API service exposes a health check endpoint that returns the status of each dependency (database, cache, external services). Metrics are exposed at a metrics endpoint in a structured format. Each request is logged with the endpoint, status code, duration, and request ID. Traces propagate the request ID through all internal calls. The monitoring system scrapes the metrics endpoint every 30 seconds and alerts if the error rate exceeds 1% or the latency exceeds 500ms. The operator dashboard shows request volume, error rate, latency percentiles, and dependency status in real time.</p>
+</section>
+<section id="book-publishing-operation" class="level3" data-number="16.8.4">
+<h3 data-number="16.8.4" class="anchored" data-anchor-id="book-publishing-operation"><span class="header-section-number">16.8.4</span> Book Publishing Operation</h3>
+<p>A book build system that compiles Markdown to PDF provides logs for each build step: dependency check, file validation, compilation, and output verification. Metrics track build duration and success rate. Failure mode documentation covers: missing bibliography file (detection: compilation error; recovery: check bibliography path), broken cross-reference (detection: warning during build; recovery: update reference label), and font missing (detection: PDF rendering warning; recovery: install font or specify fallback). The operator can diagnose build failures from the logs without running the build interactively.</p>
+</section>
+<section id="blueprint-system-reliability" class="level3" data-number="16.8.5">
+<h3 data-number="16.8.5" class="anchored" data-anchor-id="blueprint-system-reliability"><span class="header-section-number">16.8.5</span> Blueprint System Reliability</h3>
+<p>A blueprint system that generates code scaffolds provides logs for each generation step. Metrics track generation success rate and scaffold size. The failure mode documentation covers: invalid blueprint specification (detection: validation error; recovery: report spec errors with location), template rendering failure (detection: rendering error; recovery: report template context), and output directory conflict (detection: directory exists; recovery: prompt for overwrite or new location). The monitoring dashboard shows generation success rate and most common failure types.</p>
+</section>
+</section>
+<section id="chapter-integration" class="level2" data-number="16.9">
+<h2 data-number="16.9" class="anchored" data-anchor-id="chapter-integration"><span class="header-section-number">16.9</span> Chapter Integration</h2>
+<p>This chapter has addressed the disciplines that keep a system running after it has been built and delivered: operation, observability, and reliability. These disciplines complete the building loop. A system is conceived through specification (Part II), designed through the design language (Part III), executed through task decomposition, implementation, and integration (Part IV), delivered through artifacts and documentation (Part V), and sustained through operation and observability (Part VI). But the loop does not end here. The insights gained from operation — what fails, what is confusing, what is slow, what is unused — feed back into the specification and design of the next version. The building loop is a cycle. Each cycle produces not just a better system but a better understanding of what the system should be. That understanding is the true output of the building language, and it is the subject of the chapters that follow.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch14.html" class="pagination-link" aria-label="Chapter 14 — Usability, Documentation, and Handoff">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Chapter 14 — Usability, Documentation, and Handoff</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch16.html" class="pagination-link" aria-label="Chapter 16 — Feedback, Refactor, and Improvement">
+        <span class="nav-page-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 16 — Feedback, Refactor, and Improvement</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

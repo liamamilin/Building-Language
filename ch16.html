@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>17&nbsp; Chapter 16 — Feedback, Refactor, and Improvement – Building Language</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch17.html" rel="next">
+<link href="./ch15.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-5ccb035bea26c1e21f80f44cf7c27909.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch16.html">Part VI — Evolutionary Building System</a></li><li class="breadcrumb-item"><a href="./ch16.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 16 — Feedback, Refactor, and Improvement</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Building Language</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Building Orientation</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Chapter 1 — Idea, Intent, and Buildable Object</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Chapter 2 — Problem, User, and Use Case</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Chapter 3 — Requirement, Constraint, and Success Criteria</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Specification Language</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Chapter 4 — From Vague Idea to Clear Spec</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Chapter 5 — Scope, Version, and Non-Goals</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chapter 6 — Acceptance Criteria and Definition of Done</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Design Language</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 7 — Components, Interfaces, and Responsibilities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 8 — Workflow, State, and Data Flow</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 9 — Architecture, Trade-Off, and Design Rationale</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Execution and Verification Language</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 10 — Task Decomposition and Build Plan</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 11 — Implementation, Integration, and Dependency</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 12 — Testing, Debugging, and Verification</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Delivery and Use Language</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Chapter 13 — Artifact, Release, and Delivery</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Chapter 14 — Usability, Documentation, and Handoff</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Chapter 15 — Operation, Observability, and Reliability</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI — Evolutionary Building System</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch16.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 16 — Feedback, Refactor, and Improvement</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Chapter 17 — Roadmap, Scaling, and Project Evolution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Chapter 18 — The Building Loop</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Conclusion</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix A — Core Vocabulary of Building Language</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix B — Diagnostic Question Bank</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix C — Sentence Pattern Library</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix D — The Building Loop Template</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#opening-thesis" id="toc-opening-thesis" class="nav-link active" data-scroll-target="#opening-thesis"><span class="header-section-number">17.1</span> Opening Thesis</a></li>
+  <li><a href="#core-problem" id="toc-core-problem" class="nav-link" data-scroll-target="#core-problem"><span class="header-section-number">17.2</span> Core Problem</a></li>
+  <li><a href="#conceptual-framework" id="toc-conceptual-framework" class="nav-link" data-scroll-target="#conceptual-framework"><span class="header-section-number">17.3</span> Conceptual Framework</a>
+  <ul class="collapse">
+  <li><a href="#feedback" id="toc-feedback" class="nav-link" data-scroll-target="#feedback"><span class="header-section-number">17.3.1</span> Feedback</a></li>
+  <li><a href="#issue" id="toc-issue" class="nav-link" data-scroll-target="#issue"><span class="header-section-number">17.3.2</span> Issue</a></li>
+  <li><a href="#improvement" id="toc-improvement" class="nav-link" data-scroll-target="#improvement"><span class="header-section-number">17.3.3</span> Improvement</a></li>
+  <li><a href="#refactor" id="toc-refactor" class="nav-link" data-scroll-target="#refactor"><span class="header-section-number">17.3.4</span> Refactor</a></li>
+  <li><a href="#technical-debt" id="toc-technical-debt" class="nav-link" data-scroll-target="#technical-debt"><span class="header-section-number">17.3.5</span> Technical Debt</a></li>
+  <li><a href="#revision" id="toc-revision" class="nav-link" data-scroll-target="#revision"><span class="header-section-number">17.3.6</span> Revision</a></li>
+  <li><a href="#optimization" id="toc-optimization" class="nav-link" data-scroll-target="#optimization"><span class="header-section-number">17.3.7</span> Optimization</a></li>
+  <li><a href="#building-language-vocabulary" id="toc-building-language-vocabulary" class="nav-link" data-scroll-target="#building-language-vocabulary"><span class="header-section-number">17.3.8</span> Building Language Vocabulary</a></li>
+  <li><a href="#distinctions" id="toc-distinctions" class="nav-link" data-scroll-target="#distinctions"><span class="header-section-number">17.3.9</span> Distinctions</a></li>
+  </ul></li>
+  <li><a href="#sentence-patterns" id="toc-sentence-patterns" class="nav-link" data-scroll-target="#sentence-patterns"><span class="header-section-number">17.4</span> Sentence Patterns</a></li>
+  <li><a href="#diagnostic-questions" id="toc-diagnostic-questions" class="nav-link" data-scroll-target="#diagnostic-questions"><span class="header-section-number">17.5</span> Diagnostic Questions</a></li>
+  <li><a href="#concrete-examples" id="toc-concrete-examples" class="nav-link" data-scroll-target="#concrete-examples"><span class="header-section-number">17.6</span> Concrete Examples</a>
+  <ul class="collapse">
+  <li><a href="#ai-engineering-llm-system-feedback-loop" id="toc-ai-engineering-llm-system-feedback-loop" class="nav-link" data-scroll-target="#ai-engineering-llm-system-feedback-loop"><span class="header-section-number">17.6.1</span> AI Engineering: LLM System Feedback Loop</a></li>
+  <li><a href="#cli-agent-technical-debt-payment" id="toc-cli-agent-technical-debt-payment" class="nav-link" data-scroll-target="#cli-agent-technical-debt-payment"><span class="header-section-number">17.6.2</span> CLI Agent: Technical Debt Payment</a></li>
+  <li><a href="#software-tool-feedback-driven-revision" id="toc-software-tool-feedback-driven-revision" class="nav-link" data-scroll-target="#software-tool-feedback-driven-revision"><span class="header-section-number">17.6.3</span> Software Tool: Feedback-Driven Revision</a></li>
+  <li><a href="#book-writing-revision-as-learning" id="toc-book-writing-revision-as-learning" class="nav-link" data-scroll-target="#book-writing-revision-as-learning"><span class="header-section-number">17.6.4</span> Book Writing: Revision as Learning</a></li>
+  <li><a href="#personal-infrastructure-improvement-cycle" id="toc-personal-infrastructure-improvement-cycle" class="nav-link" data-scroll-target="#personal-infrastructure-improvement-cycle"><span class="header-section-number">17.6.5</span> Personal Infrastructure: Improvement Cycle</a></li>
+  </ul></li>
+  <li><a href="#chapter-integration" id="toc-chapter-integration" class="nav-link" data-scroll-target="#chapter-integration"><span class="header-section-number">17.7</span> Chapter Integration</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch16.html">Part VI — Evolutionary Building System</a></li><li class="breadcrumb-item"><a href="./ch16.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 16 — Feedback, Refactor, and Improvement</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 16 — Feedback, Refactor, and Improvement</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="opening-thesis" class="level2" data-number="17.1">
+<h2 data-number="17.1" class="anchored" data-anchor-id="opening-thesis"><span class="header-section-number">17.1</span> Opening Thesis</h2>
+<p>A built system is never finished; it is only ready for its next iteration. The distinction between building a system and letting a system decay is not merely maintenance—it is structured improvement driven by observation. Iteration begins when feedback becomes structured improvement. Without a language for feedback, refactoring, and improvement, the builder does not evolve the system; the builder merely changes it, and change without structure is drift.</p>
+<p>The mature builder understands that the first version of any system is a hypothesis, not a conclusion. The system is deployed into reality, reality responds, and that response must be captured, interpreted, and transformed into targeted improvement. This is not a morale loop. It is an epistemic loop: each iteration tests the assumptions embedded in the previous spec, design, and implementation. Each iteration refines the builder’s understanding of the problem, the user, and the system itself.</p>
+</section>
+<section id="core-problem" class="level2" data-number="17.2">
+<h2 data-number="17.2" class="anchored" data-anchor-id="core-problem"><span class="header-section-number">17.2</span> Core Problem</h2>
+<p>When builders lack a language for feedback and improvement, several failures emerge. The most common is the conflation of activity with progress. A builder who continually adds features without structured observation is not improving the system; they are accumulating complexity. This accumulation generates what is called technical debt, but the term is often misused to excuse bad design rather than to describe a specific, measurable phenomenon.</p>
+<p>Another failure is the inability to distinguish between a genuine issue and a vague complaint. A user reports that “the system feels slow.” Without a structured feedback language, this becomes either an ignored comment or a trigger for random optimization. Neither response serves the system. The builder needs to translate “feels slow” into a measurable claim, a testable hypothesis, and a targeted improvement.</p>
+<p>A third failure is the fear of revision. Many builders treat the code, the spec, and the design as immutable outputs. They resist changing what exists because change feels like an admission of failure. This is a category error: the first version of a system is not a monument; it is a prototype of understanding. Revision is not failure correction. Revision is learning made structural.</p>
+<p>The deepest failure, however, is the absence of an iteration loop altogether. A system is built, delivered, and abandoned. The builder moves to the next project without observing, without learning, without improving. This is not building; this is production without development. A system that does not evolve is not a system; it is a static artifact that will be overtaken by the changing context it was built to serve.</p>
+</section>
+<section id="conceptual-framework" class="level2" data-number="17.3">
+<h2 data-number="17.3" class="anchored" data-anchor-id="conceptual-framework"><span class="header-section-number">17.3</span> Conceptual Framework</h2>
+<p>Feedback, refactor, and improvement form a three-part cycle. Feedback is the inflow of information from the system’s operation. Refactor is the restructuring of the system to improve its internal qualities without changing its external behavior. Improvement is any change that increases the system’s value along some measurable dimension.</p>
+<p>The cycle proceeds as follows:</p>
+<p>The system is in use. Use generates observation. Observation generates data. Data, when interpreted, becomes feedback. Feedback, when analyzed, identifies issues. Issues, when prioritized, become improvements. Improvements, when designed, may require refactoring. Refactoring enables improvement. Improvement becomes part of the system. The updated system returns to use.</p>
+<p>This cycle cannot be shortcut. Skipping observation means improvement is based on assumption. Skipping refactoring means improvement is built on fragile structure. Skipping prioritization means the system evolves in random directions. Skipping implementation means improvement remains a wish.</p>
+<section id="feedback" class="level3" data-number="17.3.1">
+<h3 data-number="17.3.1" class="anchored" data-anchor-id="feedback"><span class="header-section-number">17.3.1</span> Feedback</h3>
+<p>Feedback is not opinion. Feedback is information about the gap between the system’s actual behavior and its intended behavior, or between the system’s current capability and a desired capability. Feedback can come from users, from automated monitoring, from tests, from performance metrics, from error rates, from usage patterns, from direct observation, and from the builder’s own reflective use of the system.</p>
+<p>Structured feedback has four components: a signal (what was observed), a context (under what conditions), a measurement (quantitative or qualitative), and a reference (compared to what expectation). An unstructured comment like “the search is bad” lacks all four. A structured feedback item might be: “Search latency exceeded 2 seconds for queries longer than five words when the index contained more than 10,000 documents, whereas the spec requires latency under 500 milliseconds.”</p>
+</section>
+<section id="issue" class="level3" data-number="17.3.2">
+<h3 data-number="17.3.2" class="anchored" data-anchor-id="issue"><span class="header-section-number">17.3.2</span> Issue</h3>
+<p>An issue is a specific, verifiable gap between the current state of the system and a desired state. An issue is not a complaint. An issue has a location, a description, a reproduction path, a severity, and ideally a proposed direction for resolution. Issues are the atomic units of the improvement cycle. Every improvement should trace back to a documented issue.</p>
+</section>
+<section id="improvement" class="level3" data-number="17.3.3">
+<h3 data-number="17.3.3" class="anchored" data-anchor-id="improvement"><span class="header-section-number">17.3.3</span> Improvement</h3>
+<p>Improvement is a deliberate change to the system that addresses an issue. Improvement is measured. Before the improvement, some metric or capability has a value. After the improvement, that value has changed in a desired direction. If the change cannot be measured, it cannot be verified as an improvement. It may be a change, but not necessarily an improvement.</p>
+</section>
+<section id="refactor" class="level3" data-number="17.3.4">
+<h3 data-number="17.3.4" class="anchored" data-anchor-id="refactor"><span class="header-section-number">17.3.4</span> Refactor</h3>
+<p>Refactoring is the restructuring of existing code, design, or architecture without changing its external behavior. The purpose of refactoring is to improve internal quality: readability, maintainability, testability, performance characteristics, or alignment with current architectural patterns. Refactoring is not rewriting. Refactoring is surgical. It preserves behavior while transforming structure.</p>
+</section>
+<section id="technical-debt" class="level3" data-number="17.3.5">
+<h3 data-number="17.3.5" class="anchored" data-anchor-id="technical-debt"><span class="header-section-number">17.3.5</span> Technical Debt</h3>
+<p>Technical debt is a specific concept: it describes the accumulated cost of choosing a short-term solution over a more robust one, where the choice was conscious and the cost is measurable. Technical debt is not bad code. Bad code is incompetence. Technical debt is a trade-off. It becomes problematic when the interest payments—the extra effort required to work around the debt—exceed the principal, or when the debt is never repaid and the system becomes too costly to change.</p>
+</section>
+<section id="revision" class="level3" data-number="17.3.6">
+<h3 data-number="17.3.6" class="anchored" data-anchor-id="revision"><span class="header-section-number">17.3.6</span> Revision</h3>
+<p>Revision is the act of revisiting a previous decision—in the spec, the design, the architecture, or the implementation—and updating it based on new information. Revision is not random modification. Revision is grounded in feedback. Every revision should answer: What new information makes this change necessary? What old assumption is being corrected? What is the expected improvement?</p>
+</section>
+<section id="optimization" class="level3" data-number="17.3.7">
+<h3 data-number="17.3.7" class="anchored" data-anchor-id="optimization"><span class="header-section-number">17.3.7</span> Optimization</h3>
+<p>Optimization is the improvement of a specific, measurable performance characteristic of the system. Optimization is legitimate only when it is driven by measurement. Without measurement, optimization is premature optimization: the expenditure of effort on improving something that may not be a bottleneck, may not be measurable, and may not matter to the user.</p>
+</section>
+<section id="building-language-vocabulary" class="level3" data-number="17.3.8">
+<h3 data-number="17.3.8" class="anchored" data-anchor-id="building-language-vocabulary"><span class="header-section-number">17.3.8</span> Building Language Vocabulary</h3>
+<p><strong>Feedback.</strong> Information about the gap between actual and intended behavior. The builder must establish channels for feedback to flow: logs, metrics, user reports, automated tests, monitoring alerts, and direct use. Every feedback channel must be designed, documented, and maintained.</p>
+<p><strong>Issue.</strong> A specific, verifiable gap between current and desired state. Issues are the raw material of improvement. The builder maintains an issue tracker that captures location, reproduction, severity, and resolution path.</p>
+<p><strong>Improvement.</strong> A deliberate, measured change that addresses an issue. Every improvement must be verifiable: the metric or capability that defines success must be measurable before and after the change.</p>
+<p><strong>Refactor.</strong> A behavior-preserving restructuring of internal code or design. Refactoring is not feature work. It is infrastructure work that enables future improvement. The builder schedules refactoring as a first-class activity, not as something done “when there is time.”</p>
+<p><strong>Technical Debt.</strong> The measurable cost of a conscious short-term trade-off. The builder tracks technical debt explicitly, with estimates of principal and interest. Debt that is not tracked is invisible; invisible debt accumulates without bound.</p>
+<p><strong>Revision.</strong> The updating of a previous decision based on new information. Revision applies to specs, designs, architectures, and plans as much as to code. The builder treats all artifacts as living documents subject to revision.</p>
+<p><strong>Optimization.</strong> The measurement-driven improvement of a specific performance characteristic. Optimization without measurement is not optimization; it is speculation.</p>
+</section>
+<section id="distinctions" class="level3" data-number="17.3.9">
+<h3 data-number="17.3.9" class="anchored" data-anchor-id="distinctions"><span class="header-section-number">17.3.9</span> Distinctions</h3>
+<p><strong>Feedback vs.&nbsp;Opinion.</strong> Feedback is structured, contextual, measured, and referenced. Opinion is unstructured, decontextualized, unmeasured, and unmoored from any standard. The builder trains users and stakeholders to provide feedback, not opinion. The builder also trains themselves to receive feedback without defensive reaction.</p>
+<p><strong>Issue vs.&nbsp;Complaint.</strong> An issue is reproducible and verifiable. A complaint is an expression of dissatisfaction that may or may not correspond to a real problem. The builder’s job is to translate complaints into issues, not to dismiss them.</p>
+<p><strong>Improvement vs.&nbsp;Change.</strong> Not every change is an improvement. An improvement is measured against a baseline. Change without measurement is neutral at best, harmful at worst.</p>
+<p><strong>Refactor vs.&nbsp;Rewrite.</strong> A refactor preserves behavior and changes structure. A rewrite discards existing structure and reimplements behavior. Refactoring is incremental, low-risk, and continuous. Rewriting is high-risk, expensive, and rarely justified. The builder prefers refactoring. When a rewrite is unavoidable, the builder treats it as a new project with its own spec, design, and verification.</p>
+<p><strong>Technical Debt vs.&nbsp;Bad Code.</strong> Technical debt is a conscious trade-off with measurable cost. Bad code is the result of insufficient skill, care, or process. The builder can manage debt; bad code must be eliminated through education, review, and standards.</p>
+<p><strong>Optimization vs.&nbsp;Premature Optimization.</strong> Optimization is driven by measurement. Premature optimization is driven by fear or speculation. The builder optimizes only when measurements reveal a bottleneck that affects user experience or system cost.</p>
+<p><strong>Revision vs.&nbsp;Random Modification.</strong> Revision is grounded in feedback and directed toward a specific improvement. Random modification is change without reason. The builder revises deliberately.</p>
+</section>
+</section>
+<section id="sentence-patterns" class="level2" data-number="17.4">
+<h2 data-number="17.4" class="anchored" data-anchor-id="sentence-patterns"><span class="header-section-number">17.4</span> Sentence Patterns</h2>
+<p>The builder can use the following language templates to structure their improvement work.</p>
+<p><em>This feedback indicates a gap between [observed behavior] and [expected behavior].</em></p>
+<p><em>The issue is located in [component or process]. It is reproducible by [steps]. Its severity is [level].</em></p>
+<p><em>This improvement targets [specific metric or capability]. The baseline is [value]. The target is [value].</em></p>
+<p><em>We are refactoring [component] to improve [quality: readability, testability, performance]. External behavior is preserved.</em></p>
+<p><em>This technical debt was incurred when we chose [short-term solution] over [more robust solution] because [reason]. The estimated interest is [cost per unit time].</em></p>
+<p><em>This revision updates [previous decision] based on [new information]. The previous assumption was [assumption]. The correction is [revised understanding].</em></p>
+<p><em>This optimization is driven by [measurement] showing that [bottleneck] is affecting [user experience or cost]. The expected improvement is [target].</em></p>
+<p><em>We are not optimizing [component] because measurements show it is not a bottleneck. We will revisit if measurements change.</em></p>
+</section>
+<section id="diagnostic-questions" class="level2" data-number="17.5">
+<h2 data-number="17.5" class="anchored" data-anchor-id="diagnostic-questions"><span class="header-section-number">17.5</span> Diagnostic Questions</h2>
+<p>The builder should ask these questions regularly to inspect the health of their improvement cycle.</p>
+<p>What feedback is flowing into this system? Through what channels? Is the feedback structured or unstructured?</p>
+<p>What are the top three unresolved issues in this system? Are they documented with reproduction paths and severity levels?</p>
+<p>What was the last improvement made to this system? Can we measure its effect? What was the baseline? What is the current value?</p>
+<p>When was the last refactoring session? What was restructured? Was behavior preserved? Is the system easier to change now than before?</p>
+<p>What technical debt exists in this system? Is it tracked? Is the cost known? Is there a plan to repay it?</p>
+<p>What assumptions were made in the last spec or design revision? Are those assumptions still valid?</p>
+<p>What optimizations have been made? Were they measurement-driven? What was the measured impact?</p>
+<p>Am I revising deliberately or changing randomly? Does each revision trace back to a specific piece of feedback?</p>
+<p>What improvement would most increase the system’s value right now? Is that improvement measurable? Is it planned?</p>
+</section>
+<section id="concrete-examples" class="level2" data-number="17.6">
+<h2 data-number="17.6" class="anchored" data-anchor-id="concrete-examples"><span class="header-section-number">17.6</span> Concrete Examples</h2>
+<section id="ai-engineering-llm-system-feedback-loop" class="level3" data-number="17.6.1">
+<h3 data-number="17.6.1" class="anchored" data-anchor-id="ai-engineering-llm-system-feedback-loop"><span class="header-section-number">17.6.1</span> AI Engineering: LLM System Feedback Loop</h3>
+<p>An LLM-based CLI agent is deployed to a team of five users. After two weeks of use, the builder collects feedback through automated logging. The logs show that 30% of model calls fail on the first attempt due to provider timeout. This is a structured piece of feedback: a signal (timeout errors), context (first attempt, standard model), measurement (30% failure rate), reference (expected failure rate under 5%).</p>
+<p>The builder creates an issue: “ModelAdapter does not implement retry logic, causing 30% first-attempt failure rate.” Severity: high. The improvement is to add exponential backoff retry. The builder measures the failure rate before and after. The improvement is verified when the failure rate drops below 5%.</p>
+<p>During implementation, the builder notices that the retry logic is being added to a ModelAdapter that already has tangled error handling. They refactor the error handling into a dedicated error handler component, preserving the external behavior of the adapter. This refactoring makes the retry logic cleaner and the system more maintainable.</p>
+</section>
+<section id="cli-agent-technical-debt-payment" class="level3" data-number="17.6.2">
+<h3 data-number="17.6.2" class="anchored" data-anchor-id="cli-agent-technical-debt-payment"><span class="header-section-number">17.6.2</span> CLI Agent: Technical Debt Payment</h3>
+<p>A CLI tool for task execution was built rapidly for a demo. The builder chose to hardcode the model provider URL in the config, knowing this should be configurable. They documented this as technical debt: “Model provider URL is hardcoded in default config file. This works for the demo but prevents multi-provider support. Estimated effort to fix: 2 hours. Interest: Each provider addition requires a config change.”</p>
+<p>After the demo, the builder schedules a two-hour session to make the model provider URL configurable through environment variables and a config field. The technical debt is paid. The system is now ready for multi-provider support without further structural changes.</p>
+</section>
+<section id="software-tool-feedback-driven-revision" class="level3" data-number="17.6.3">
+<h3 data-number="17.6.3" class="anchored" data-anchor-id="software-tool-feedback-driven-revision"><span class="header-section-number">17.6.3</span> Software Tool: Feedback-Driven Revision</h3>
+<p>A documentation generator outputs markdown files. A user reports: “The generated table of contents is incomplete for files with deep heading levels.” This is a complaint. The builder investigates and reproduces the issue: headings at level four and below are omitted from the TOC. The issue is documented with a reproduction case.</p>
+<p>The builder revises the spec for the TOC generator: “The TOC must include all headings up to level six, with indentation reflecting hierarchy.” The implementation is updated. The builder verifies with the reproduction case. The improvement is complete.</p>
+</section>
+<section id="book-writing-revision-as-learning" class="level3" data-number="17.6.4">
+<h3 data-number="17.6.4" class="anchored" data-anchor-id="book-writing-revision-as-learning"><span class="header-section-number">17.6.4</span> Book Writing: Revision as Learning</h3>
+<p>An author writes a chapter about specification. After reading the full draft, they realize that the concept of “scope” was introduced too late, after “requirement.” The author revises the chapter structure, moving the scope discussion earlier. The revision is not random; it is driven by the feedback of reading the whole draft. The author’s understanding of the book’s architecture evolved, and the chapter structure is updated to reflect that evolved understanding.</p>
+</section>
+<section id="personal-infrastructure-improvement-cycle" class="level3" data-number="17.6.5">
+<h3 data-number="17.6.5" class="anchored" data-anchor-id="personal-infrastructure-improvement-cycle"><span class="header-section-number">17.6.5</span> Personal Infrastructure: Improvement Cycle</h3>
+<p>A personal knowledge management system uses a folder-based markdown structure. After six months of use, the builder observes that finding related notes is difficult because there is no cross-linking convention. This is feedback from use. The builder creates an issue: “Notes lack cross-reference links, reducing discoverability.” The improvement is to add a backlinking script that scans all notes and appends a “Referenced by” section to each file. The builder measures the improvement by counting how often the backlinks are used in navigation over the next month.</p>
+</section>
+</section>
+<section id="chapter-integration" class="level2" data-number="17.7">
+<h2 data-number="17.7" class="anchored" data-anchor-id="chapter-integration"><span class="header-section-number">17.7</span> Chapter Integration</h2>
+<p>This chapter completes the transition from delivery to evolution. Chapters 13 through 15 covered the delivery and operation of the system: getting it to users, documenting it, making it observable. This chapter addresses what happens after the system is in use: how the builder captures what happens, interprets it, and transforms it into targeted improvement.</p>
+<p>Feedback, refactor, and improvement are the mechanisms that prevent a system from becoming a static artifact. They are the practices that turn a one-time build into an evolving system. Without them, the building loop is truncated at delivery. With them, the loop closes: use generates feedback, feedback drives improvement, improvement is implemented and verified, and the updated system returns to use.</p>
+<p>This chapter connects directly to Chapter 17, which addresses the larger-scale evolution of the project: how the system evolves through versions, roadmaps, scaling decisions, and ecosystem growth. Feedback and improvement operate at the level of individual issues and changes. Roadmap and scaling operate at the level of the project’s trajectory. Both are necessary. A project that improves without a roadmap becomes a collection of tactical fixes. A project with a roadmap but no feedback mechanism becomes a sequence of untested assumptions.</p>
+<p>The building loop is not complete until the system can observe itself and the builder can observe the system. This chapter has given the builder the language to do that observation and to act on it.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch15.html" class="pagination-link" aria-label="Chapter 15 — Operation, Observability, and Reliability">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Chapter 15 — Operation, Observability, and Reliability</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch17.html" class="pagination-link" aria-label="Chapter 17 — Roadmap, Scaling, and Project Evolution">
+        <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Chapter 17 — Roadmap, Scaling, and Project Evolution</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
